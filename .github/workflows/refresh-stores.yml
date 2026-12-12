@@ -1,0 +1,50 @@
+name: Refresh store list
+
+# Re-reads the India store lists from vavaeyewear.com and garrettleight.com and updates
+# data/stores.json. MYKITA entries are edited by hand (mykita.com blocks automated requests).
+#
+# Runs every Monday, and on demand: GitHub → Actions → "Refresh store list" → Run workflow.
+# If anything changed, it commits to main, which redeploys the site.
+
+on:
+  schedule:
+    - cron: "30 0 * * 1"   # Mondays 06:00 IST
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Accept a large drop in a brand's store count (only if you've checked it's real)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-stores
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fetch latest stores
+        run: node scripts/refresh-stores.mjs ${{ inputs.force && '--force' || '' }}
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- data/stores.json; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/stores.json
+          git commit -m "Refresh India store list"
+          git push

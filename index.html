@@ -2083,7 +2083,7 @@
       (<a href="https://mykita.com/en/stores" target="_blank" rel="noopener">mykita.com</a>,
       <a href="https://vavaeyewear.com/stores/" target="_blank" rel="noopener">vavaeyewear.com</a>,
       <a href="https://www.garrettleight.com/pages/store-locator" target="_blank" rel="noopener">garrettleight.com</a>),
-      checked December 2026. Stock varies by store. For trade enquiries, see <a href="#contact">Contact</a>.
+      last updated <span id="sl-updated">December 2026</span>. Stock varies by store. For trade enquiries, see <a href="#contact">Contact</a>.
     </p>
   </div>
 </section>
@@ -2096,77 +2096,11 @@
 (function () {
   // ll: map position [lat, lng] (locality-level, from OpenStreetMap)
   // b: brands carried — m = MYKITA, v = VAVA Eyewear, g = Garrett Leight
-  var STORES = [
-    // ── New Delhi ──
-    { ll:[28.56857,77.22057], n:'Gem Opticians', c:'New Delhi', a:'G-23, South Extension Part I, New Delhi 110049', p:'+91 98110 59090', w:'https://www.instagram.com/gemopticians/', b:['m','v'] },
-    { ll:[28.54117,77.15476], n:'Gem Opticians', c:'New Delhi', a:'S-206B, Ambience Mall, Vasant Kunj, New Delhi 110070', p:'+91 99714 59090', b:['m','v'] },
-    { ll:[28.52796,77.21949], n:'Gem Opticians', c:'New Delhi', a:'F-70 (B), First Floor, Select Citywalk Mall, Saket, New Delhi 110017', w:'http://www.gemopticians.com/', b:['v'] },
-    { ll:[28.54247,77.15581], n:'Dayal Opticals', c:'New Delhi', a:'Shop 234, 3 Nelson Mandela Marg, Vasant Kunj II, New Delhi 110070', p:'+91 98184 49644', w:'https://www.dayalopticals.com/', b:['m','v'] },
-    { ll:[28.55026,77.23511], n:'Dayal Opticals', c:'New Delhi', a:'M-8, M Block Market, Greater Kailash I, New Delhi', w:'https://www.dayalopticals.com/', b:['v'] },
-    { ll:[28.69591,77.15383], n:'Dayal Opticals', c:'New Delhi', a:'Shop 18, Ground Floor, Pacific Mall NSP, Pitampura, New Delhi', w:'https://www.dayalopticals.com/', b:['v'] },
-    { ll:[28.60108,77.02960], n:'Dayal Opticals', c:'New Delhi', a:'Shop G-82, High Street Block, Vegas Mall, Sector 14, Dwarka, New Delhi', w:'https://www.dayalopticals.com/', b:['v'] },
-    { ll:[28.59955,77.22595], n:'Dayal Opticians', c:'New Delhi', a:'21, Khan Market, Rabindra Nagar, New Delhi', p:'+91 11 2469 8588', w:'http://www.dayalopticalsindia.com/', b:['g'] },
-    { ll:[28.59955,77.22595], n:'Drishti', c:'New Delhi', a:'16A, Khan Market, New Delhi', p:'+91 11 4175 7223', w:'http://www.drishtiplatinum.com/', b:['m','v'] },
-    { ll:[28.59955,77.22595], n:'Drishti Boutique', c:'New Delhi', a:'13A, Khan Market, New Delhi', w:'http://www.drishtiplatinum.com/', b:['v'] },
-    { ll:[28.59955,77.22595], n:'Drishti Platinum', c:'New Delhi', a:'67B, Khan Market, New Delhi', w:'http://www.drishtiplatinum.com/', b:['v'] },
-    { ll:[28.64847,77.12046], n:'Dr Monga Opticians', c:'New Delhi', a:'F-139, Main Market, Block F, Rajouri Garden, New Delhi 110027', p:'+91 98113 21234', w:'https://www.drmonga.in/', b:['m'] },
-
-    // ── Gurugram / Noida ──
-    { ll:[28.46747,77.08226], n:'Brother Opticians', c:'Gurugram', a:'SG-63, Galleria Market, Sector 28, DLF Phase 4, Gurugram, Haryana 122009', p:'+91 124 414 8248', p2:'+91 98103 84149', b:['m','g'] },
-    { ll:[28.46747,77.08226], n:'Drishti', c:'Gurugram', a:'SG-051, DLF Galleria, Gurugram', w:'http://www.drishtiplatinum.com/', b:['v'] },
-    { ll:[28.57054,77.32289], n:'Foursight Opticians', c:'Noida', a:'J-35, Sector 18, Near Gurdwara, Noida', p:'+91 120 413 5858', b:['m'] },
-    { ll:[28.56742,77.32111], n:'Dayal Opticals', c:'Noida', a:'Shop B311, Second Floor, DLF Mall of India, Sector 18, Noida', w:'https://www.dayalopticals.com/', b:['v'] },
-
-    // ── Mumbai ──
-    { ll:[18.92846,72.83260], n:'Galeries Lafayette Mumbai', c:'Mumbai', a:'Green Street, Kala Ghoda, Fort, Mumbai 400001', w:'https://www.galerieslafayette.com/', b:['m'] },
-    { ll:[18.94142,72.83543], n:'Phiroze M. Dastoor & Co.', c:'Mumbai', a:'379, D.N. Road, Fort, Mumbai 400001', p:'+91 22 2204 5668', w:'https://phirozedastoor.com/', b:['m'] },
-    { ll:[18.99496,72.82397], n:'Zeiss Vision Centre — Techoptix', c:'Mumbai', a:'41 & 47, Palladium, Phoenix Mills, Lower Parel, Mumbai 400013', p:'+91 98191 20238', b:['m'] },
-    { ll:[19.05341,72.90000], n:'Techoptix Healthcare', c:'Mumbai', a:'Plot 563, Central Avenue, Chembur, Mumbai 400071', p:'+91 91370 62910', w:'https://www.zeissvisioncenter.com/in/chembur.html', b:['m'] },
-    { ll:[18.96335,72.81583], n:'Classic Vision', c:'Mumbai', a:'Seva Sadan Society, Police Stn., Mumbai 400007', p:'+91 98200 57780', b:['m'] },
-    { ll:[19.10073,72.84456], n:'Classic Vision', c:'Mumbai', a:'6, Zee Nayak Building, Mahatma Gandhi Road, Vile Parle East, Mumbai', w:'https://www.facebook.com/classicvisionindia/', b:['v'] },
-    { ll:[19.02616,72.85208], n:'Chheda Optical Mart', c:'Mumbai', a:'Shop 4, Nalla Mansion, L.N. Road, Matunga East, Mumbai 400019', p:'+91 98190 21021', w:'https://www.instagram.com/chhedaoptical.mart/', b:['m','v'] },
-    { ll:[19.08447,72.83462], n:'GKB Opticals', c:'Mumbai', a:'Linking Road, Vithaldas Nagar, Santacruz West, Mumbai 400054', p:'+91 90290 74285', w:'https://www.gkboptical.com/', b:['m'] },
-    { ll:[19.11117,72.83041], n:'DGT Opticians', c:'Mumbai', a:'2 & 4, Amrapali Shopping Centre, V.M. Road, JVPD, Vile Parle West, Mumbai 400049', p:'+91 22 2610 8949', w:'https://www.facebook.com/DGTopticians/', b:['m','v'] },
-    { ll:[19.10702,72.82753], n:'Turakhia Optics', c:'Mumbai', a:'Shop 4 & 5, Sukhman, 10th Road, Juhu, Mumbai 400049', p:'+91 99674 52500', w:'https://www.turakhiaoptics.com/', b:['m'] },
-    { ll:[19.11725,72.83397], n:'Vijay Opticians', c:'Mumbai', a:'22, Nandkripa Shopping Centre, Mumbai', p:'+91 22 2635 5844', p2:'+91 98672 52525', w:'https://www.vijayopticians.com/', b:['m'] },
-    { ll:[19.12879,72.82555], n:'Vijay Opticians', c:'Mumbai', a:'5C Camaryoti, 4 Bungalows, Andheri West, Mumbai', w:'https://www.vijayopticians.com/', b:['v'] },
-    { ll:[19.22981,72.84714], n:'Perfect Optics', c:'Mumbai', a:'C/4, Manek Nagar, Borivali West, Mumbai', w:'https://perfectoptics.business.site/', b:['v'] },
-
-    // ── Maharashtra ──
-    { ll:[18.51670,73.87890], n:'Pundole Eyeworks', c:'Pune', a:'75, M.G. Road, Pune Cantonment, Pune 411001', p:'+91 78878 89886', w:'https://www.pundoleeyeworks.com/', b:['m'] },
-    { ll:[19.87003,75.33628], n:'Mittal Optics', c:'Aurangabad', a:'V Square, Kalda Corner to Hotel Amarpreet Road, Aurangabad', w:'http://www.mittaloptics.com/', b:['v'] },
-
-    // ── Gujarat ──
-    { ll:[23.01826,72.56827], n:'R. Kumar Opticians', c:'Ahmedabad', a:'1, Swastik Super Market, Ashram Road, Ahmedabad 380009', p:'+91 79 2673 1555', w:'https://www.rkumar.in/', b:['m','v'] },
-    { ll:[22.99994,72.50501], n:'Sheth Opticals', c:'Ahmedabad', a:'3, Ashirvad Paras, Corporate Road, Ahmedabad 380015', p:'+91 94087 82980', w:'https://www.shethopticals.com/', b:['m'] },
-    { ll:[21.17950,72.80700], n:'Vision Point Optician', c:'Surat', a:'101–102, Shiv Shakti Shop Centre, Opp. Kakadia Complex, Ghod Dod Road, Surat 395007', p:'+91 261 221 0567', w:'https://visionpointoptician.com/', b:['m','g'] },
-    { ll:[21.13711,72.78868], n:'Perfect Optics', c:'Surat', a:'G-6, Western Vesu Point, Vesu Main Road, Surat', p:'+91 98700 00547', w:'http://www.perfectoptics.in/', b:['m','v'] },
-    { ll:[22.28825,70.79545], n:'Sun N Shade', c:'Rajkot', a:'Coins Corner, Dr Yagnik Road, Rajkot 360001', b:['m'] },
-
-    // ── North ──
-    { ll:[30.74740,76.79393], n:'Kapoor Optical Co.', c:'Chandigarh', a:'9D, Sector 9, Chandigarh 160009', p:'+91 99157 24152', w:'https://kapooropticalco.com/', b:['g'] },
-    { ll:[30.73343,76.77135], n:'Kapoor Optical', c:'Chandigarh', a:'Shop 2 & 3, Sector 22D, Chandigarh', w:'https://www.facebook.com/kapooropticalco/', b:['v'] },
-    { ll:[24.57872,73.68626], n:'Shivam Opticals', c:'Udaipur', a:'Shop 2, Centrum, Udaipur 313001', p:'+91 93511 50000', w:'https://m.facebook.com/ShivamOpticalsUdaipur/', b:['m'] },
-    { ll:[30.45449,78.08467], n:'Broadway Opticians', c:'Mussoorie', a:'The Mall, Mussoorie, Uttarakhand 248179', w:'https://www.instagram.com/broadway.opticians/', b:['v'] },
-
-    // ── South ──
-    { ll:[12.96927,77.60222], n:'SR Gopal Rao — Residency Road', c:'Bengaluru', a:'B-18, Devatha Plaza, Residency Road, Ashok Nagar, Bengaluru 560025', p:'+91 80 4112 5909', w:'https://www.shop-srgopalrao.co/', b:['g'] },
-    { ll:[12.92900,77.58614], n:'SR Gopal Rao — Jayanagar', c:'Bengaluru', a:'Shubha-Shri Plaza, 27th Cross, Jayanagar 4th Block East, Bengaluru 560011', p:'+91 80 4116 1634', w:'https://www.shop-srgopalrao.co/', b:['g'] },
-    { ll:[12.97553,77.60679], n:'GKB Opticals', c:'Bengaluru', a:'Shop 73, Mahatma Gandhi Road, Bengaluru 560001', p:'+91 96060 49319', w:'https://www.gkboptical.com/', b:['m'] },
-    { ll:[12.97553,77.60679], n:'Specsbunker', c:'Bengaluru', a:'81, Mahatma Gandhi Road, Bengaluru 560001', p:'+91 85990 00074', b:['m'] },
-    { ll:[12.98124,77.64077], n:'Specsbunker', c:'Bengaluru', a:'2005, 100 Feet Road, HAL 2nd Stage, Indiranagar, Bengaluru 560038', p:'+91 73700 07100', b:['m'] },
-    { ll:[12.92900,77.58614], n:'Pearl Optics', c:'Bengaluru', a:'181/18, 5th Main Road, 4th Block, Jayanagar, Bengaluru', b:['v'] },
-    { ll:[17.41723,78.42981], n:'Specta Designer Eyewear Boutique', c:'Hyderabad', a:'Plot 3A, Park Square, Road No. 12, Banjara Hills, Hyderabad', w:'http://www.specta.co.in/', b:['v'] },
-    { ll:[13.05547,80.26397], n:'Horology Impex Co.', c:'Chennai', a:'Shop 02 & 03, Ground Floor, Chennai 600014', p:'+91 44 2846 4095', w:'https://helveticawatches.com/', b:['m'] },
-    { ll:[9.96156,76.29346], n:'Lens & Frames', c:'Kochi', a:'66/5328, 1st Floor, Srinivasa, Kochi 682035', b:['m'] },
-    { ll:[10.00768,76.36403], n:'Specto', c:'Kochi', a:'Grand Central, Edachira, Kochi 682030', b:['m'] },
-
-    // ── East ──
-    { ll:[22.51436,88.40565], n:'GKB Lens Pvt Ltd', c:'Kolkata', a:'S11/1 & S12, Kasba Industrial Estate, Kolkata 700107', p:'+91 33 2570 4085', w:'https://www.gkboptical.com/', b:['m'] }
-  ];
+  var STORES = [];   // loaded from data/stores.json
 
   var BRANDS = { m:{ label:'MYKITA', cls:'t-mykita' }, v:{ label:'VAVA', cls:'t-vava' }, g:{ label:'Garrett Leight', cls:'t-glco' } };
-  var CITY_ORDER = ['New Delhi','Gurugram','Noida','Mumbai','Pune','Aurangabad','Bengaluru','Hyderabad','Chennai','Kochi','Kolkata','Ahmedabad','Surat','Rajkot','Chandigarh','Udaipur','Mussoorie'];
+  var CITY_PREF = ['New Delhi','Gurugram','Noida','Mumbai','Pune','Aurangabad','Bengaluru','Hyderabad','Chennai','Kochi','Kolkata','Ahmedabad','Surat','Rajkot','Chandigarh','Udaipur','Mussoorie'];
+  var CITY_ORDER = [];
   var state = { brand:'all', city:'all', q:'' };
 
   var $brands = document.getElementById('sl-brands');
@@ -2234,7 +2168,6 @@
     : { paddingTopLeft: [60, 50], paddingBottomRight: [60, 80] };
   function allBounds() { return L.latLngBounds(STORES.map(function (s) { return s.ll; })); }
   var map = null, layer = null, markers = {};
-  STORES.forEach(function (s, i) { s.id = i; });
 
   function pinFill(s) {
     if (s.b.length === 1) return COLORS[s.b[0]];
@@ -2335,10 +2268,30 @@
     showOnMap(+b.getAttribute('data-id'));
   });
 
-  document.getElementById('sl-n-stores').textContent = STORES.length;
-  document.getElementById('sl-n-cities').textContent = CITY_ORDER.filter(function (c) { return STORES.some(function (s) { return s.c === c; }); }).length;
-  initMap();
-  renderAll(false);
+  function fmtDate(iso) {
+    var d = new Date(iso + 'T00:00:00');
+    return isNaN(d) ? iso : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  fetch('data/stores.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) {
+      STORES = d.stores || [];
+      STORES.forEach(function (s, i) { s.id = i; });
+      var cities = [];
+      STORES.forEach(function (s) { if (cities.indexOf(s.c) === -1) cities.push(s.c); });
+      CITY_ORDER = CITY_PREF.filter(function (c) { return cities.indexOf(c) !== -1; })
+        .concat(cities.filter(function (c) { return CITY_PREF.indexOf(c) === -1; }).sort());
+      document.getElementById('sl-n-stores').textContent = STORES.length;
+      document.getElementById('sl-n-cities').textContent = CITY_ORDER.length;
+      if (d.updated) document.getElementById('sl-updated').textContent = fmtDate(d.updated);
+      initMap();
+      renderAll(false);
+    })
+    .catch(function () {
+      $results.innerHTML = '<p class="sl-empty">The store list could not be loaded. Please refresh the page.</p>';
+      document.querySelector('.sl-map-wrap').style.display = 'none';
+    });
 })();
 </script>
 
