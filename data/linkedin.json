@@ -1,5 +1,9 @@
 {
   "profile": "https://www.linkedin.com/company/144201769/",
   "help": "Paste each LinkedIn post link (newest first) into posts. A post link, an 'Embed this post' code, or a urn:li:activity:... id all work. Leave posts empty to hide the section.",
-  "posts": []
+  "posts": [
+    "https://www.linkedin.com/posts/designeyez_the-gucci-question-two-quiet-forces-behind-activity-7538103461830217728-2pqR",
+    "https://www.linkedin.com/posts/designeyez_safilo-eyewearindustry-luxuryeyewear-activity-7537764308039122944-1eeL",
+    "https://www.linkedin.com/posts/designeyez_eyewearindustry-luxuryretail-privateequity-activity-7536643907015868416-8qjH"
+  ]
 }
