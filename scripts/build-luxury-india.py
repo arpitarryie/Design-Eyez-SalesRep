@@ -166,7 +166,7 @@ GLOBAL_INDIANS = [
     ("Ajay Banga", "President of the World Bank since 2023 and former CEO of Mastercard.", "Finance"),
     ("Indra Nooyi", "Former chair and CEO of PepsiCo, one of the most influential business leaders of her generation.", "Business"),
     ("Shah Rukh Khan", "Made his Met Gala debut in 2025 in an all-black look by Sabyasachi, described as the first Bollywood actor to attend.", "Culture"),
-    ("Diljit Dosanjh", "Also at the 2025 Met Gala, in a look inspired by the Maharaja of Patiala, reported as the first turban-wearing Indian man to attend.", "Culture"),
+    ("Diljit Dosanjh", "Also at the 2025 Met Gala, in a look inspired by the Maharaja of Patiala, reported as the first turban-wearing Indian man to attend. In 2023 he became the first Punjabi artist to perform at Coachella, and his Dil-Luminati tour has sold out arenas from North America to the UK.", "Culture"),
 ]
 
 DESIGNERS = [
@@ -195,11 +195,24 @@ CRAFT = [
      "Ongoing"),
 ]
 
+RUNWAY = [
+    ("Lakmé Fashion Week", "Held in Mumbai twice a year, it is where Indian labels present their seasonal collections and where young designers get their break. Grand finales are among the most-watched shows of the year.", "Mumbai"),
+    ("India Couture Week", "The FDCI’s couture week in Delhi is the showcase for India’s most expensive clothing: bridal lehengas, sherwanis and hand-embroidered couture that can take thousands of hours to make.", "Delhi"),
+    ("The showstopper", "Indian shows close with a film star wearing the key look. For designers it guarantees headlines, and for brands it is a preview of who might become their next ambassador.", "Culture"),
+]
+
 WEDDING_FACTS = [
     ("52 lakh", "Weddings expected in the 2026 season (21 Nov – 15 Dec), per CAIT"),
     ("₹7.5 lakh cr", "Estimated spending in that season, up from ₹3.75 lakh crore in 2022"),
     ("₹1.2 lakh cr", "Share of the 2026 season spent on jewellery, the single biggest category"),
     ("₹4–5 cr+", "Typical budget for a premium wedding, per CAIT"),
+]
+
+JEWELLERY = [
+    ("The world’s diamond workshop", "Surat in Gujarat cuts and polishes the large majority of the world’s diamonds, and Mumbai’s Bharat Diamond Bourse is one of the biggest diamond trading centres anywhere.", "Diamonds"),
+    ("Gold, by the tonne", "India and China are the world’s two largest consumers of gold jewellery. In India, gold is both adornment and savings, and the bride’s jewellery is the centrepiece of every wedding.", "Gold"),
+    ("Jaipur’s gemstones", "Jaipur is a global centre for cutting coloured gemstones, especially emeralds, and the home of kundan and meenakari, the Mughal-era setting and enamelling techniques.", "Gemstones"),
+    ("India in European high jewellery", "Cartier’s Tutti Frutti style grew out of carved Indian gemstones, and the house’s 1928 Patiala Necklace, made for the Maharaja of Patiala, remains one of the most famous jewels of the 20th century.", "Heritage"),
 ]
 
 WATCH_POINTS = [
@@ -343,6 +356,13 @@ section.alt .li-card{background:var(--bg-2)}
 .li-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:48px 0 0}
 .li-gallery.two{grid-template-columns:repeat(2,1fr)}
 .li-gallery.wide{grid-template-columns:2fr 1fr}
+.li-gallery.four{grid-template-columns:repeat(4,1fr)}
+.li-gallery.tall .li-img img,.li-gallery.four .li-img img{object-position:50% 22%}
+.li-gallery.four .li-img{aspect-ratio:3/4}
+.li-gallery.sq .li-img{aspect-ratio:1/1}
+.li-gallery.sq .li-img img{object-position:50% 50%}
+.li-sub{margin-top:64px;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--warm)}
+.li-sub + .li-gallery{margin-top:18px}
 .li-fig{margin:0}
 .li-img{aspect-ratio:4/3;overflow:hidden;background:#e9e6e0}
 .li-gallery.tall .li-img{aspect-ratio:3/4}
@@ -358,7 +378,11 @@ section.alt .li-card{background:var(--bg-2)}
 .li-quote small{display:block;margin-top:14px;font-family:var(--sans);font-style:normal;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mid)}
 /* spotlight */
 .li-spot{display:grid;grid-template-columns:1fr 1.3fr;gap:0;border:1px solid var(--rule);margin-top:48px;background:var(--bg)}
-.li-spot-mark{background:#141210;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:40px;min-height:320px;position:relative;overflow:hidden}
+.li-spot-mark{background:#141210;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:40px;min-height:420px;position:relative;overflow:hidden}
+.li-spot-mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.li-spot-mark.photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.75))}
+.li-spot-mark span,.li-spot-mark b{position:relative;z-index:1}
+.li-spot-mark.photo svg{display:none}
 .li-spot-mark svg{position:absolute;left:50%;top:42%;width:min(78%,340px);transform:translate(-50%,-50%);color:var(--warm-lt)}
 .li-spot-mark span{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--warm-lt)}
 .li-spot-mark b{font-family:var(--serif);font-weight:300;font-size:30px;line-height:1.15;margin-top:8px}
@@ -387,6 +411,7 @@ footer a:hover{color:var(--warm)}
  .li-split{grid-template-columns:1fr;gap:40px}
  .li-spot{grid-template-columns:1fr}
  .li-sources{columns:1}
+ .li-gallery.four{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:600px){
  :root{--gutter:20px}
@@ -405,13 +430,15 @@ footer a:hover{color:var(--warm)}
  .li-table th{display:block;width:auto;border:0;padding-bottom:0}
  .li-table td{display:block;padding-top:4px}
  .li-gallery,.li-gallery.two,.li-gallery.wide{grid-template-columns:1fr}
+ .li-gallery.four{grid-template-columns:repeat(2,1fr);gap:12px}
+ .li-gallery.four .li-fig figcaption span{font-size:14px}
  .li-spot-body{padding:28px 22px}
  footer{padding:28px 20px}
 }
 """
 
 NAV = [("glance", "At a glance"), ("why", "Why India"), ("retail", "Retail"), ("malls", "Malls"), ("streets", "High streets"), ("groups", "Groups"),
-       ("faces", "Faces"), ("designers", "Designers"), ("craft", "Craft"), ("weddings", "Weddings"), ("watches", "Watches"),
+       ("faces", "Faces"), ("designers", "Designers"), ("runway", "Runway"), ("craft", "Craft"), ("weddings", "Weddings"), ("jewellery", "Jewellery"), ("watches", "Watches"),
        ("eyewear", "Eyewear"), ("future", "Outlook")]
 
 
@@ -510,6 +537,10 @@ def build():
   <div class="wrap">
     <p class="lede-p">Luxury brands now want an Indian face, both to reach Indian buyers and to reach the Indian diaspora around the world.</p>
     {cards(AMBASSADORS, "four")}
+    {gallery([("alia-bhatt", "Alia Bhatt, Gucci’s first Indian global ambassador, at the IIFA Awards in New York, 2017"),
+              ("kjo-met-gala-2", "Karan Johar at the 2026 Met Gala, New York"),
+              ("diljit-new-york", "Diljit Dosanjh at the IIFA Awards in New York, 2017"),
+              ("manish-malhotra", "Couturier Manish Malhotra at the IIFA Awards in New York, 2017")], "four")}
   </div>
   {head("Global Indians", "Indians at the very top, worldwide")}
   <div class="wrap">{cards(GLOBAL_INDIANS)}</div>
@@ -521,8 +552,28 @@ def build():
     <p class="lede-p">India’s couturiers are no longer only bridal specialists. They show in Paris, run flagships in New York,
     dress the Met Gala and attract investment from India’s largest groups.</p>
     {cards(DESIGNERS, "four")}
-    {gallery([("bridal-outfit", "A gold-embroidered wedding outfit from Delhi, now in the Honolulu Museum of Art"),
-              ("zardozi", "Zardozi: the metallic hand embroidery behind Indian couture")], "two")}
+    {gallery([("kjo-met-gala", "Karan Johar in a gold-embroidered Manish Malhotra cape at the 2026 Met Gala"),
+              ("sabyasachi-lfw", "Sabyasachi Mukherjee takes his bow at a Lakmé Fashion Week grand finale"),
+              ("lfw-rahul-mishra", "Rahul Mishra’s show, the grand finale of Lakmé Fashion Week 2024"),
+              ("lfw-manish-malhotra", "On the runway for Manish Malhotra, Lakmé Fashion Week 2018")], "four")}
+    <p class="li-sub">Karigari: the handwork behind Indian couture</p>
+    {gallery([("lehenga-velvet", "Red velvet lehenga, hand-embroidered in gold"),
+              ("zardozi", "Zardozi: metallic thread embroidery, stitch by stitch"),
+              ("bridal-outfit", "A gold-embroidered wedding outfit from Delhi, now in the Honolulu Museum of Art")])}
+  </div>
+</section>
+
+<section id="runway">
+  {head("Runway &amp; couture", "Lakmé Fashion Week<br>and the couture calendar", "Mumbai · Delhi")}
+  <div class="wrap">
+    <p class="lede-p">India’s fashion calendar is where designers launch bridal and couture collections and where film stars walk as showstoppers.
+    Lakmé Fashion Week in Mumbai, run with the Fashion Design Council of India (FDCI) since 2023, is the country’s best-known show.
+    The FDCI’s India Couture Week in Delhi is devoted to couture and bridal wear, the collections that dress India’s biggest weddings.</p>
+    {cards(RUNWAY)}
+    {gallery([("lfw-aditi-lehenga", "Aditi Rao Hydari as showstopper, Lakmé Fashion Week 2024"),
+              ("lfw-kareena", "Kareena Kapoor Khan at the Lakmé Fashion Week 2018 grand finale"),
+              ("lfw-madhuri", "Madhuri Dixit as showstopper, Lakmé Fashion Week 2024"),
+              ("lfw-kiara", "Kiara Advani on the runway, Lakmé Fashion Week 2023")], "four")}
   </div>
 </section>
 
@@ -547,9 +598,36 @@ def build():
     <div>{gallery([("umaid-lanterns", "Umaid Bhawan Palace, Jodhpur, one of India’s most sought-after wedding venues"),
                    ("umaid-columns", "The palace colonnades, built for celebration")], "tall")}</div>
   </div>
-  <div class="wrap">{gallery([("umaid-moon", "Umaid Bhawan Palace under a full moon"),
+  <div class="wrap">
+    {gallery([("umaid-moon", "Umaid Bhawan Palace under a full moon"),
                               ("rambagh-courtyard", "Rambagh Palace, Jaipur: the former maharaja’s residence, now a hotel and wedding destination"),
-                              ("rambagh-thali", "A royal Rajasthani thali, served in silver at Rambagh Palace")])}</div>
+                              ("rambagh-thali", "A royal Rajasthani thali, served in silver at Rambagh Palace")])}
+    <p class="li-sub">The bride: lehenga, jewellery, mehendi</p>
+    {gallery([("bride-lehenga", "A bride in a heavily embroidered red lehenga with chooda bangles and kaleere"),
+              ("bride-jewellery-2", "Bridal jewellery: maang tikka, nath and layered necklaces"),
+              ("bride-gujarat", "A bride in Ahmedabad, Gujarat"),
+              ("bride-jewellery-1", "Gold, pearls and red: classic North Indian bridal styling")], "four")}
+    {gallery([("lehenga-designer", "A designer bridal lehenga"),
+              ("mehendi", "Bridal mehendi, drawn by hand before the wedding"),
+              ("bride-jewellery-3", "Bridal jewellery up close")])}
+  </div>
+</section>
+
+<section id="jewellery">
+  {head("Gems &amp; jewellery", "From Mughal emeralds<br>to bridal gold", "Jaipur · Surat · Mumbai")}
+  <div class="wrap">
+    <p class="lede-p">Jewellery is the single largest luxury category in India, and the country sits at the centre of the global trade:
+    it cuts and polishes most of the world’s diamonds, is one of the two largest buyers of gold, and Jaipur is a global hub for coloured gemstones.
+    India’s jewels have also shaped European high jewellery for a century.</p>
+    {cards(JEWELLERY)}
+    {gallery([("mughal-emerald", "A carved Mughal emerald of 212 carats, shown in Paris at the Hôtel de la Marine"),
+              ("necklace-kundan", "A kundan necklace from India, in the British Museum"),
+              ("necklace-mango", "A South Indian mango necklace in gold with rubies, diamonds and emeralds, 19th century")])}
+    {gallery([("pectoral-gold", "A gold pectoral with rubies and diamonds, Tamil Nadu, 19th century"),
+              ("necklace-arya", "Necklace in gold, rubies, emeralds and pearls, 19th century"),
+              ("bracelet-kundan", "Kundan-set bracelet with rubies"),
+              ("chandbali", "Chandbali earrings in gold")], "four sq")}
+  </div>
 </section>
 
 <section id="watches" class="alt">
@@ -562,8 +640,8 @@ def build():
   <div class="wrap">
     {cards(EYEWEAR)}
     <div class="li-spot">
-      <div class="li-spot-mark"><svg viewBox="0 0 340 120" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M14 34 C14 22 22 18 36 18 H136 C150 18 156 24 154 40 L148 78 C145 96 132 104 112 104 H62 C38 104 24 94 20 76 Z"/><path d="M326 34 C326 22 318 18 304 18 H204 C190 18 184 24 186 40 L192 78 C195 96 208 104 228 104 H278 C302 104 316 94 320 76 Z"/><path d="M154 38 C162 30 178 30 186 38"/><path d="M14 30 L2 26"/><path d="M326 30 L338 26"/></svg><span>Eyewear spotlight</span><b>Karan Johar</b></div>
-      <div class="li-spot-body"><p class="li-card-tag">{KJO[0]}</p><p>{KJO[1]}</p></div>
+      <div class="li-spot-mark{' photo' if has('kjo-cannes-sunglasses') else ''}">{'<img src="images/luxury-india/kjo-cannes-sunglasses.jpg" alt="Karan Johar in tinted sunglasses at Cannes, 2025" loading="lazy">' if has('kjo-cannes-sunglasses') else ''}<svg viewBox="0 0 340 120" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M14 34 C14 22 22 18 36 18 H136 C150 18 156 24 154 40 L148 78 C145 96 132 104 112 104 H62 C38 104 24 94 20 76 Z"/><path d="M326 34 C326 22 318 18 304 18 H204 C190 18 184 24 186 40 L192 78 C195 96 208 104 228 104 H278 C302 104 316 94 320 76 Z"/><path d="M154 38 C162 30 178 30 186 38"/><path d="M14 30 L2 26"/><path d="M326 30 L338 26"/></svg><span>Eyewear spotlight</span><b>Karan Johar</b></div>
+      <div class="li-spot-body"><p class="li-card-tag">{KJO[0]}</p><p>{KJO[1]}</p>{('<p class="li-src">Pictured at the 2025 Cannes Film Festival. ' + credit_line('kjo-cannes-sunglasses') + '</p>') if has('kjo-cannes-sunglasses') else ''}</div>
     </div>
     <div class="li-cta">
       <a class="li-btn" href="index.html#mykita">Our brands</a>
@@ -588,7 +666,7 @@ def build():
     <p class="li-disclaimer">Compiled by design.eyez in {UPDATED} from public reports, company announcements and news coverage. Figures are estimates
     from the cited sources and may differ between them. Where sources disagree, this page gives a range or the most cited figure.
     Brand names are trademarks of their owners. design.eyez is independent and not affiliated with the brands, groups or people
-    mentioned other than the eyewear houses it represents. Photos are used under the free licences shown with each one.</p>
+    mentioned other than the eyewear houses it represents. Photos are used under the free licences shown with each one. Photos of public figures show them at public events; their inclusion does not imply any endorsement of, or connection with, design.eyez.</p>
   </div>
 </section>
 
