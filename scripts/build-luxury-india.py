@@ -24,6 +24,8 @@ def credit_line(key):
     c = CREDITS[key]
     if c.get("ai"):
         return ""
+    if c.get("brand"):
+        return f"Image: {E(c['brand'])}"
     return (f'Photo: <a href="{E(c["source"])}" target="_blank" rel="noopener">{E(c["author"])}</a>, '
             f'<a href="{E(c["license_url"])}" target="_blank" rel="noopener">{E(c["license"])}</a>, via Wikimedia Commons')
 
@@ -45,6 +47,15 @@ def gallery(items, cls=""):
 def src(*links):
     return '<p class="li-src">Sources: ' + " · ".join(
         f'<a href="{E(u)}" target="_blank" rel="noopener">{E(t)}</a>' for t, u in links) + "</p>"
+
+
+def story(key, title, text, tag, flip=False):
+    if not has(key):
+        return ""
+    cred = credit_line(key)
+    small = f'<small>{cred}</small>' if cred else ''
+    return (f'<article class="li-story{" flip" if flip else ""}"><figure class="li-story-img"><img src="images/luxury-india/{key}.jpg" alt="{E(title)}" loading="lazy">{small}</figure>'
+            f'<div class="li-story-text"><p class="li-card-tag">{tag}</p><h3>{title}</h3><p>{text}</p></div></article>')
 
 
 def head(eyebrow, title, right=""):
@@ -197,6 +208,52 @@ CRAFT = [
      "Ongoing"),
 ]
 
+EYE_STATS = [
+    ("US$0.9 bn", "Luxury eyewear sales in India,<br>2024 (MarkNtel Advisors)"),
+    ("US$1.7 bn", "Forecast for 2030: about<br>11.7% growth a year"),
+    ("67%", "Share of luxury eyewear<br>that is sunglasses"),
+    ("76%", "Luxury eyewear bought<br>in stores, not online"),
+    ("₹1.48 lakh cr", "Whole eyewear market by FY30,<br>up from ₹79,000 cr in FY25"),
+    ("48%", "Urban Indian children forecast<br>to be short-sighted by 2050"),
+]
+
+EYE_PLAYERS = [
+    ("EssilorLuxottica", "The world’s largest eyewear group, behind Ray-Ban, Oakley, Persol and Oliver Peoples and licensed eyewear for houses such as Prada and Chanel. In India it works with Reliance to run LensCrafters franchises, and in 2026 it began rolling out its Stellest myopia-control lenses from the metros to cities such as Pune, Kochi and Chandigarh.", "France · Italy"),
+    ("Kering Eyewear", "Designs and makes eyewear for around 15 brands, including Gucci, Saint Laurent, Bottega Veneta and Cartier, whose frames it has produced since 2017 at Cartier’s own eyewear workshop in France. It runs its India business from an office at Worldmark 1, Aerocity, New Delhi.", "France"),
+    ("The specialist distributors", "Much international luxury eyewear reaches Indian opticians through specialists. Eternity Lifestyles, founded in 1988, is credited with introducing Bulgari and Chanel eyewear to India and has since handled names such as Chrome Hearts, DITA and Maybach.", "India"),
+    ("Titan Eye+", "Tata’s eyecare chain ran 108 premium stores by late 2024 and opened a Bengaluru flagship with more than 20 international labels, including Cartier, Gucci and Tom Ford. Its RUNWAY stores sell only premium sunglasses, a segment Titan sizes at about ₹800 crore.", "India"),
+    ("Lenskart", "Listed on the stock market in November 2025. It bought a majority of Japan’s OWNDAYS in 2022 for about US$400 million, runs the premium John Jacobs label, and is building a ₹1,500 crore plant in Telangana billed as the world’s largest eyewear factory.", "India"),
+    ("The independent optician", "Family-run opticians in Mumbai, Delhi, Bengaluru, Hyderabad and a growing list of smaller cities still sell most luxury frames: chosen in person, fitted by an optometrist and serviced for years. This is where independent design houses belong.", "Everywhere"),
+]
+
+EYE_STORIES = [
+    ("ai-eyewear-jewel", "Eyewear is the new jewellery",
+     "In a country that buys gold by the tonne, it was only a matter of time before frames were bought the way jewellery is. Clients now ask about metals, plating and stones: gold-toned titanium, hand-polished acetate, a discreet sparkle on the temple. Cartier’s eyewear, made in France by Kering Eyewear, sits naturally beside the watch and the bracelet. For many Indian buyers, a pair of glasses is a piece they wear every single day, and they want it to feel precious.",
+     "Trend"),
+    ("ai-eyewear-pool", "Sunglasses lead the way",
+     "Two-thirds of India’s luxury eyewear spending goes on sunglasses. They are often a client’s first purchase from a luxury house: easier to buy than couture, worn on holiday, at destination weddings and through a long Indian summer. Resort travel keeps demand high, and a good pair of sunglasses travels in every carry-on.",
+     "Demand"),
+    ("ai-eyewear-boutique", "Why the boutique still matters",
+     "Three in four luxury frames are still bought in a store, and for good reason: prescription eyewear has to be measured, fitted and adjusted. India’s best opticians are investing in calm, gallery-like interiors, in-house eye testing and premium lens fitting. The model to follow is the brand flagship that pairs a full collection with an eye clinic and lens lab under one roof, as VAVA does in Porto.",
+     "Retail"),
+    ("brand-mykita-manufactory", "The rise of the independent house",
+     "A new kind of client in India wants design, not logos. Independent houses answer that. MYKITA, founded in Berlin in 2003, makes every frame in its own Modern Manufactory in Kreuzberg, where more than 110 craftspeople work with no outsourced supply chain. VAVA pairs craft with high technology, with frames handmade in Italy and a bio-based nylon made from castor oil grown in Gujarat. Garrett Leight California Optical, founded in Los Angeles in 2010, brings the ease of the California coast. These are the houses design.eyez represents in India.",
+     "design.eyez"),
+    ("ai-eyewear-craft", "Craft, and the fight against fakes",
+     "Counterfeits and cheaper look-alikes are among the biggest challenges for luxury eyewear in India. The answer is craft that can be seen and service that can’t be copied: hand-finished acetate, precise hinges, authorised stockists, proper warranties and after-care such as MYKITA’s MYCARE service, which offers free cleaning, adjustments and replacement parts.",
+     "Craft"),
+    ("ai-eyewear-man", "The menswear moment",
+     "Indian men have discovered eyewear as their signature accessory. A fine titanium frame with a bandhgala at a wedding, sculptural sunglasses on a film set, a classic acetate in the boardroom: for many men, eyewear is the one luxury item they wear every day. Grooms now choose frames for the wedding the way they once chose a watch.",
+     "Style"),
+]
+
+EYE_NEXT = [
+    ("Myopia and children", "With nearly half of urban Indian children forecast to be short-sighted by 2050, eyecare for children is becoming a premium category of its own, led by myopia-control lenses such as Essilor’s Stellest.", "Health"),
+    ("Smart glasses", "Ray-Ban Meta glasses arrived in India in May 2025 from ₹29,990, with a second generation in December 2025. Eyewear is becoming a technology purchase as well as a fashion one.", "Tech"),
+    ("Beyond the metros", "Luxury frames are following luxury watches and jewellery into India’s second-tier cities, where well-run family opticians are often the most trusted retailer in town.", "Reach"),
+    ("Brand boutiques", "As luxury malls multiply, expect more eyewear-only brand boutiques and shop-in-shops, where a full collection, an optometrist and the brand’s own service sit together.", "Retail"),
+]
+
 RUNWAY = [
     ("Lakmé Fashion Week", "Held in Mumbai twice a year, it is where Indian labels present their seasonal collections and where young designers get their break. Grand finales are among the most-watched shows of the year.", "Mumbai"),
     ("India Couture Week", "The FDCI’s couture week in Delhi is the showcase for India’s most expensive clothing: bridal lehengas, sherwanis and hand-embroidered couture that can take thousands of hours to make.", "Delhi"),
@@ -271,6 +328,18 @@ SOURCES = [
                                    ("Business Standard — Lenskart IPO subscription", "https://www.business-standard.com/markets/capital-market-news/lenskart-solutions-ipo-concludes-with-strong-28-26x-subscription-125110500564_1.html"),
                                    ("Elara Securities — Lenskart report", "https://investmentguruindia.com/editorial/uploads/news-pdf/c1f2c733_Lenskart%20Solutions%20-%20Elara%20Securities%20-%2026%20May%202026.pdf"),
                                    ("Filmfare Middle East — Karan Johar’s sunglasses", "https://filmfaremiddleeast.com/the-style-quotient-of-k-jos-sunglasses-has-us-beat-here-are-some-of-his-recent-best")]),
+("Luxury eyewear", [("MarkNtel Advisors — India luxury eyewear market", "https://www.marknteladvisors.com/press-release/india-luxury-eyewear-market-growth"),
+                         ("Time trends on the prevalence of myopia in India — prediction model for 2050", "https://pubmed.ncbi.nlm.nih.gov/33860952/"),
+                         ("EssilorLuxottica expands retail partnership with Reliance Brands", "https://www.ewintelligence.com/retail-and-distribution/essilorluxottica-expands-retail-partnership-with-reliance-brands-in-india/107705.article"),
+                         ("Essilor Stellest myopia lens in India", "https://www.indianpharmapost.com/news/essilor-stellest-lens-positioned-as-key-breakthrough-in-myopia-control-in-india-19965"),
+                         ("Kering partners with Cartier on eyewear (2017)", "https://moodiedavittreport.com/double-vision-kering-partners-with-maison-cartier-in-new-eyewear-licensing-agreement/"),
+                         ("Kering Eyewear India — Amarbir Singh in Optician India", "https://www.tribuneindia.com/news/business/optician-india-magazine-features-redefining-luxury-eyewear-by-amarbir-singh/"),
+                         ("Eternity Lifestyles: pioneers of luxury eyewear in India", "https://visionplusmag.com/?p=162190"),
+                         ("Titan Eye+ premium flagship format", "https://www.passionateinmarketing.com/titan-eye-accelerates-premiumisation-journey-with-new-flagship-store-format/index.php"),
+                         ("Titan launches RUNWAY premium sunglasses retail", "https://www.afaqs.com/news/brands/titan-company-forays-into-premium-sunglasses-retail-with-runway"),
+                         ("Lenskart acquires OWNDAYS", "https://inc42.com/buzz/lenskart-acquires-japans-eyewear-brand-owndays-in-a-400-mn-deal"),
+                         ("Lenskart’s Telangana manufacturing facility", "https://www.business-standard.com/companies/start-ups/lenskart-plans-to-build-largest-eyewear-manufacturing-facility-in-telangana-124120901149_1.html"),
+                         ("Ray-Ban Meta glasses come to India (Meta)", "https://about.fb.com/news/2025/05/ray-ban-meta-glasses-come-to-india-experience-the-future-with-meta-ai-integrated-and-multiple-styles-on-offer/")]),
     ("People &amp; designers", [("Tatler Asia — Bollywood luxury ambassadors", "https://www.tatlerasia.com/style/fashion/bollywood-stars-who-are-luxury-brand-ambassadors"),
                             ("Luxebook — Why every luxury brand wants an Indian face", "https://luxebook.in/why-does-every-luxury-brand-wants-an-indian-face-right-now/"),
                             ("Outlook Luxe — SRK &amp; Diljit at the Met Gala 2025", "https://luxe.outlookindia.com/fashion-beauty/cultural-pride-and-panache-how-shah-rukh-khan-and-diljit-dosanjh-represented-india-at-the-met-gala-2025"),
@@ -379,6 +448,23 @@ section.alt .li-card{background:var(--bg-2)}
 .li-quote{margin:56px auto 0;max-width:900px;text-align:center;font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(22px,2.4vw,32px);line-height:1.45;color:var(--ink)}
 .li-quote small{display:block;margin-top:14px;font-family:var(--sans);font-style:normal;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mid)}
 /* spotlight */
+.li-hero-link{display:inline-block;margin-top:22px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#fff;border-bottom:1px solid rgba(255,255,255,.7);padding-bottom:3px}
+.li-hero-link:hover{color:var(--warm-lt);border-color:var(--warm-lt)}
+.li-feature{position:relative;margin:0 0 48px;aspect-ratio:16/8;overflow:hidden;background:#eee6dd}
+.li-feature img{width:100%;height:100%;object-fit:cover}
+.li-feature::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,28,22,.62),rgba(40,28,22,.15) 70%)}
+.li-feature figcaption{position:absolute;left:48px;bottom:44px;z-index:1;max-width:520px;color:#fff}
+.li-feature figcaption span{display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--warm-lt);margin-bottom:10px}
+.li-feature figcaption b{font-family:var(--serif);font-weight:300;font-size:clamp(22px,2.6vw,34px);line-height:1.25}
+.li-eye-intro{gap:56px;margin-bottom:8px}
+.li-story{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;padding:56px 0;border-top:1px solid var(--rule)}
+.li-story:first-child{border-top:0;padding-top:8px}
+.li-story.flip .li-story-img{order:2}
+.li-story-img{margin:0}
+.li-story-img img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#eee6dd}
+.li-story-img small{display:block;margin-top:8px;font-size:9.5px;color:var(--mid)}
+.li-story-text h3{font-family:var(--serif);font-weight:300;font-size:clamp(28px,3vw,42px);line-height:1.1;margin:6px 0 18px}
+.li-story-text p:last-child{font-size:14px;line-height:1.9;color:var(--ink-soft);max-width:520px}
 .li-spot{display:grid;grid-template-columns:1fr 1.3fr;gap:0;border:1px solid var(--rule);margin-top:48px;background:var(--bg)}
 .li-spot-mark{background:#141210;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:40px;min-height:420px;position:relative;overflow:hidden}
 .li-spot-mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
@@ -412,6 +498,10 @@ footer a:hover{color:var(--warm)}
  .li-stats{grid-template-columns:repeat(2,1fr)}
  .li-split{grid-template-columns:1fr;gap:40px}
  .li-spot{grid-template-columns:1fr}
+ .li-story{grid-template-columns:1fr;gap:28px;padding:40px 0}
+ .li-story.flip .li-story-img{order:0}
+ .li-feature{aspect-ratio:4/5}
+ .li-feature figcaption{left:22px;right:22px;bottom:26px}
  .li-sources{columns:1}
  .li-gallery.four{grid-template-columns:repeat(2,1fr)}
 }
@@ -439,9 +529,9 @@ footer a:hover{color:var(--warm)}
 }
 """
 
-NAV = [("glance", "At a glance"), ("why", "Why India"), ("retail", "Retail"), ("malls", "Malls"), ("streets", "High streets"), ("groups", "Groups"),
+NAV = [("glance", "At a glance"), ("why", "Why India"), ("eyewear", "Eyewear"), ("retail", "Retail"), ("malls", "Malls"), ("streets", "High streets"), ("groups", "Groups"),
        ("faces", "Faces"), ("designers", "Designers"), ("runway", "Runway"), ("craft", "Craft"), ("weddings", "Weddings"), ("jewellery", "Jewellery"), ("watches", "Watches"),
-       ("eyewear", "Eyewear"), ("future", "Outlook")]
+       ("future", "Outlook")]
 
 
 def build():
@@ -452,6 +542,8 @@ def build():
     stats = "".join(f'<div class="li-stat"><b>{n}</b><span>{l}</span></div>' for n, l in STATS)
     timeline = "".join(f"<li><b>{d}</b><span>{t}</span></li>" for d, t in TIMELINE)
     brand_rows = "".join(f"<tr><th>{b}</th><td>{a}</td></tr>" for b, a in BRAND_ADDRESSES)
+    eye_stats = "".join(f'<div class="li-stat"><b>{n}</b><span>{l}</span></div>' for n, l in EYE_STATS)
+    stories = "".join(story(k, t, x, g, flip=(n % 2 == 1)) for n, (k, t, x, g) in enumerate(EYE_STORIES))
     wedding_stats = "".join(f'<div class="li-stat"><b>{n}</b><span>{l}</span></div>' for n, l in WEDDING_FACTS)
     sources = "".join(
         f'<div><h4>{grp}</h4>' + "".join(f'<a href="{E(u)}" target="_blank" rel="noopener">{t} ↗</a>' for t, u in links) + "</div>"
@@ -468,10 +560,11 @@ def build():
 <header class="li-hero">
   {hero_img}
   <div class="li-hero-copy">
-    <p class="eyebrow rule-line">A design.eyez briefing · {UPDATED}</p>
+    <p class="eyebrow rule-line">A design.eyez briefing</p>
     <h1>Luxury in <em>India</em></h1>
     <p class="lede">The state of the world’s most talked-about new luxury market: the numbers, the new stores and malls,
-    the people and designers putting India on the global map, and where it all goes next.</p>
+    the people and designers putting India on the global map, and where it all goes next. With a special focus on luxury eyewear.</p>
+    <a class="li-hero-link" href="#eyewear">Read the eyewear feature →</a>
   </div>
   {hero_credit}
 </header>
@@ -494,6 +587,60 @@ def build():
     <p class="lede-p">For global luxury houses, investors and travellers, India combines scale, growing wealth and a culture of celebration
     with a market that is still early. The reasons it is on every luxury group’s agenda:</p>
     {cards(WHY_INDIA)}
+  </div>
+</section>
+
+<section id="eyewear">
+  {head("The eyewear feature", "Luxury eyewear in India", "Our world")}
+  <div class="wrap">
+    <figure class="li-feature">{'<img src="images/luxury-india/ai-eyewear-stilllife.jpg" alt="Fine optical frames and sunglasses on pastel marble" loading="lazy">' if has('ai-eyewear-stilllife') else ''}
+      <figcaption><span>Seen differently</span><b>India is learning to buy eyewear the way it buys jewellery and watches: slowly, knowledgeably, and for keeps.</b></figcaption></figure>
+    <div class="li-split li-eye-intro">
+      <p class="lede-p">Eyewear is one of the most personal luxury purchases: worn on the face, every day, made to a prescription. In India it is also one of the fastest-growing.
+      The organised market is still small next to a vast unorganised trade, but premium frames and sunglasses are growing faster than the market as a whole,
+      driven by young, affluent and well-travelled buyers who see glasses as a statement rather than a medical necessity.</p>
+      <p class="lede-p">Estimates of the luxury segment vary widely, from about US$0.46 bn to US$0.9 bn for 2024 depending on the research firm and how it defines luxury,
+      but every forecast points the same way: steady, high single-digit to double-digit growth for the rest of the decade.</p>
+    </div>
+    <div class="li-stats">{eye_stats}</div>
+    <p class="li-note">Luxury segment figures from MarkNtel Advisors; whole-market figures from Elara Securities; myopia forecast from a 2021 study of urban Indian children. Other estimates differ.</p>
+  </div>
+</section>
+
+<section id="eyeplayers">
+  {head("Who sells it", "The groups, the chains<br>and the independents")}
+  <div class="wrap">
+    {cards(EYE_PLAYERS)}
+  </div>
+</section>
+
+<section id="eyestories">
+  {head("Stories", "Six stories shaping<br>luxury eyewear in India")}
+  <div class="wrap">
+    {stories}
+    <p class="li-sub">From the houses design.eyez represents</p>
+    {gallery([("brand-mykita", "MYKITA, Berlin"),
+              ("brand-glco", "Garrett Leight California Optical, Los Angeles"),
+              ("brand-vava", "VAVA Eyewear")])}
+  </div>
+</section>
+
+<section id="eyefaces">
+  {head("Faces &amp; frames", "Eyewear as a statement")}
+  <div class="wrap">
+    {gallery([("ai-eyewear-woman", "Sculptural sunglasses, a silk saree and a palace terrace"),
+              ("ai-eyewear-fitting", "Every luxury frame is still fitted by hand")], "two")}
+    <div class="li-spot">
+      <div class="li-spot-mark{' photo' if has('kjo-cannes-sunglasses') else ''}">{'<img src="images/luxury-india/kjo-cannes-sunglasses.jpg" alt="Karan Johar in tinted sunglasses at Cannes, 2025" loading="lazy">' if has('kjo-cannes-sunglasses') else ''}<svg viewBox="0 0 340 120" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M14 34 C14 22 22 18 36 18 H136 C150 18 156 24 154 40 L148 78 C145 96 132 104 112 104 H62 C38 104 24 94 20 76 Z"/><path d="M326 34 C326 22 318 18 304 18 H204 C190 18 184 24 186 40 L192 78 C195 96 208 104 228 104 H278 C302 104 316 94 320 76 Z"/><path d="M154 38 C162 30 178 30 186 38"/><path d="M14 30 L2 26"/><path d="M326 30 L338 26"/></svg><span>Eyewear spotlight</span><b>Karan Johar</b></div>
+      <div class="li-spot-body"><p class="li-card-tag">{KJO[0]}</p><p>{KJO[1]}</p>{('<p class="li-src">Pictured at the 2025 Cannes Film Festival. ' + credit_line('kjo-cannes-sunglasses') + '</p>') if has('kjo-cannes-sunglasses') else ''}</div>
+    </div>
+    <p class="li-sub">What comes next for luxury eyewear</p>
+    {cards(EYE_NEXT, "four")}
+    <div class="li-cta">
+      <a class="li-btn" href="index.html#mykita">Our brands</a>
+      <a class="li-btn" href="index.html#stores">Find a stockist</a>
+      <a class="li-btn" href="index.html#contact">Become a stockist</a>
+    </div>
   </div>
 </section>
 
@@ -632,22 +779,6 @@ def build():
   <div class="wrap">{cards(WATCH_POINTS, "two")}</div>
 </section>
 
-<section id="eyewear">
-  {head("Eyewear", "Luxury eyewear in India", "Our world")}
-  <div class="wrap">
-    {cards(EYEWEAR)}
-    <div class="li-spot">
-      <div class="li-spot-mark{' photo' if has('kjo-cannes-sunglasses') else ''}">{'<img src="images/luxury-india/kjo-cannes-sunglasses.jpg" alt="Karan Johar in tinted sunglasses at Cannes, 2025" loading="lazy">' if has('kjo-cannes-sunglasses') else ''}<svg viewBox="0 0 340 120" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M14 34 C14 22 22 18 36 18 H136 C150 18 156 24 154 40 L148 78 C145 96 132 104 112 104 H62 C38 104 24 94 20 76 Z"/><path d="M326 34 C326 22 318 18 304 18 H204 C190 18 184 24 186 40 L192 78 C195 96 208 104 228 104 H278 C302 104 316 94 320 76 Z"/><path d="M154 38 C162 30 178 30 186 38"/><path d="M14 30 L2 26"/><path d="M326 30 L338 26"/></svg><span>Eyewear spotlight</span><b>Karan Johar</b></div>
-      <div class="li-spot-body"><p class="li-card-tag">{KJO[0]}</p><p>{KJO[1]}</p>{('<p class="li-src">Pictured at the 2025 Cannes Film Festival. ' + credit_line('kjo-cannes-sunglasses') + '</p>') if has('kjo-cannes-sunglasses') else ''}</div>
-    </div>
-    <div class="li-cta">
-      <a class="li-btn" href="index.html#mykita">Our brands</a>
-      <a class="li-btn" href="index.html#stores">Find a stockist</a>
-      <a class="li-btn" href="index.html#contact">Become a stockist</a>
-    </div>
-  </div>
-</section>
-
 <section id="future" class="alt">
   {head("Outlook", "What comes next", "2027 and beyond")}
   <div class="wrap">
@@ -678,7 +809,7 @@ def build():
     def _alt(m):
         _n[0] += 1
         return f'<section id="{m.group(1)}"' + (' class="alt">' if _n[0] % 2 == 0 else '>')
-    body = _re.sub(r'<section id="([a-z]+)"(?: class="alt")?>', _alt, body)
+    body = _re.sub(r'<section id="([a-z-]+)"(?: class="alt")?>', _alt, body)
     page = f"""<!DOCTYPE html>
 <html lang="en"><head>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T7NG6D5GN6"></script>

@@ -248,5 +248,101 @@
   "license": "Created for design.eyez",
   "license_url": "",
   "source": ""
+ },
+ "ai-eyewear-woman": {
+  "title": "ai-eyewear-woman",
+  "ai": true,
+  "author": "AI-generated with Canva for design.eyez",
+  "license": "Created for design.eyez",
+  "license_url": "",
+  "source": ""
+ },
+ "ai-eyewear-man": {
+  "title": "ai-eyewear-man",
+  "ai": true,
+  "author": "AI-generated with Canva for design.eyez",
+  "license": "Created for design.eyez",
+  "license_url": "",
+  "source": ""
+ },
+ "ai-eyewear-fitting": {
+  "title": "ai-eyewear-fitting",
+  "ai": true,
+  "author": "AI-generated with Canva for design.eyez",
+  "license": "Created for design.eyez",
+  "license_url": "",
+  "source": ""
+ },
+ "ai-eyewear-craft": {
+  "title": "ai-eyewear-craft",
+  "ai": true,
+  "author": "AI-generated with Canva for design.eyez",
+  "license": "Created for design.eyez",
+  "license_url": "",
+  "source": ""
+ },
+ "ai-eyewear-jewel": {
+  "title": "ai-eyewear-jewel",
+  "ai": true,
+  "author": "AI-generated with Canva for design.eyez",
+  "license": "Created for design.eyez",
+  "license_url": "",
+  "source": ""
+ },
+ "ai-eyewear-pool": {
+  "title": "ai-eyewear-pool",
+  "ai": true,
+  "author": "AI-generated with Canva for design.eyez",
+  "license": "Created for design.eyez",
+  "license_url": "",
+  "source": ""
+ },
+ "ai-eyewear-stilllife": {
+  "title": "ai-eyewear-stilllife",
+  "ai": true,
+  "author": "AI-generated with Canva for design.eyez",
+  "license": "Created for design.eyez",
+  "license_url": "",
+  "source": ""
+ },
+ "ai-eyewear-boutique": {
+  "title": "ai-eyewear-boutique",
+  "ai": true,
+  "author": "AI-generated with Canva for design.eyez",
+  "license": "Created for design.eyez",
+  "license_url": "",
+  "source": ""
+ },
+ "brand-mykita-manufactory": {
+  "title": "brand-mykita-manufactory",
+  "brand": "MYKITA",
+  "author": "MYKITA",
+  "license": "Brand image",
+  "license_url": "",
+  "source": ""
+ },
+ "brand-mykita": {
+  "title": "brand-mykita",
+  "brand": "MYKITA",
+  "author": "MYKITA",
+  "license": "Brand image",
+  "license_url": "",
+  "source": ""
+ },
+ "brand-glco": {
+  "title": "brand-glco",
+  "brand": "Garrett Leight California Optical",
+  "author": "Garrett Leight California Optical",
+  "license": "Brand image",
+  "license_url": "",
+  "source": ""
+ },
+ "brand-vava": {
+  "title": "brand-vava",
+  "brand": "VAVA Eyewear",
+  "author": "VAVA Eyewear",
+  "license": "Brand image",
+  "license_url": "",
+  "source": ""
  }
 }
