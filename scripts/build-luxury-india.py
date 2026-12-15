@@ -22,6 +22,8 @@ def has(key):
 
 def credit_line(key):
     c = CREDITS[key]
+    if c.get("ai"):
+        return "AI-generated image, created with Canva for design.eyez. Not a real person or piece."
     return (f'Photo: <a href="{E(c["source"])}" target="_blank" rel="noopener">{E(c["author"])}</a>, '
             f'<a href="{E(c["license_url"])}" target="_blank" rel="noopener">{E(c["license"])}</a>, via Wikimedia Commons')
 
@@ -602,14 +604,13 @@ def build():
     {gallery([("umaid-moon", "Umaid Bhawan Palace under a full moon"),
                               ("rambagh-courtyard", "Rambagh Palace, Jaipur: the former maharaja’s residence, now a hotel and wedding destination"),
                               ("rambagh-thali", "A royal Rajasthani thali, served in silver at Rambagh Palace")])}
-    <p class="li-sub">The bride: lehenga, jewellery, mehendi</p>
-    {gallery([("bride-lehenga", "A bride in a heavily embroidered red lehenga with chooda bangles and kaleere"),
-              ("bride-jewellery-2", "Bridal jewellery: maang tikka, nath and layered necklaces"),
-              ("bride-gujarat", "A bride in Ahmedabad, Gujarat"),
-              ("bride-jewellery-1", "Gold, pearls and red: classic North Indian bridal styling")], "four")}
-    {gallery([("lehenga-designer", "A designer bridal lehenga"),
-              ("mehendi", "Bridal mehendi, drawn by hand before the wedding"),
-              ("bride-jewellery-3", "Bridal jewellery up close")])}
+    <p class="li-sub">The bride: couture, crystal and heirloom jewels · AI-generated imagery</p>
+    {gallery([("ai-bride-blush", "Blush-pink lehenga in crystal and pearl, with polki and emerald necklaces"),
+              ("ai-bride-blue", "Powder-blue lehenga with an uncut-diamond choker and pearl rani haar"),
+              ("ai-bride-mandap", "Sage-green couture beneath a pastel floral mandap")], "tall")}
+    {gallery([("ai-bride-sheesh", "A crystal-edged veil through a mirrored palace hall"),
+              ("ai-bride-nath", "Pearl nath, jhoomar and a kundan choker with pink spinels"),
+              ("ai-bride-hands", "Mehendi, diamond bangles and emerald rings on a crystal-embroidered lehenga")], "tall")}
   </div>
 </section>
 
@@ -620,13 +621,13 @@ def build():
     it cuts and polishes most of the world’s diamonds, is one of the two largest buyers of gold, and Jaipur is a global hub for coloured gemstones.
     India’s jewels have also shaped European high jewellery for a century.</p>
     {cards(JEWELLERY)}
-    {gallery([("mughal-emerald", "A carved Mughal emerald of 212 carats, shown in Paris at the Hôtel de la Marine"),
-              ("necklace-kundan", "A kundan necklace from India, in the British Museum"),
-              ("necklace-mango", "A South Indian mango necklace in gold with rubies, diamonds and emeralds, 19th century")])}
-    {gallery([("pectoral-gold", "A gold pectoral with rubies and diamonds, Tamil Nadu, 19th century"),
-              ("necklace-arya", "Necklace in gold, rubies, emeralds and pearls, 19th century"),
-              ("bracelet-kundan", "Kundan-set bracelet with rubies"),
-              ("chandbali", "Chandbali earrings in gold")], "four sq")}
+    <p class="li-sub">Indian high jewellery · AI-generated imagery</p>
+    {gallery([("ai-jewel-polki", "A polki diamond and emerald bridal set with pearl drops"),
+              ("ai-jewel-choker", "Kundan and pastel meenakari choker with pink spinels and pearls"),
+              ("ai-jewel-ranihaar", "A layered rani haar of diamonds, pearls and pink tourmaline")], "sq")}
+    {gallery([("ai-jewel-chandbali", "Diamond chandbali earrings with pearl and emerald drops"),
+              ("ai-jewel-case", "Diamond kadas, a ruby and an emerald ring, and pearls"),
+              ("ai-gems-jaipur", "Emeralds, rubies, pink sapphires and diamonds at a Jaipur gem atelier")], "sq")}
   </div>
 </section>
 
@@ -666,7 +667,7 @@ def build():
     <p class="li-disclaimer">Compiled by design.eyez in {UPDATED} from public reports, company announcements and news coverage. Figures are estimates
     from the cited sources and may differ between them. Where sources disagree, this page gives a range or the most cited figure.
     Brand names are trademarks of their owners. design.eyez is independent and not affiliated with the brands, groups or people
-    mentioned other than the eyewear houses it represents. Photos are used under the free licences shown with each one. Photos of public figures show them at public events; their inclusion does not imply any endorsement of, or connection with, design.eyez.</p>
+    mentioned other than the eyewear houses it represents. Photos are used under the free licences shown with each one; images marked AI-generated were created for this page and do not show real people or pieces. Photos of public figures show them at public events; their inclusion does not imply any endorsement of, or connection with, design.eyez.</p>
   </div>
 </section>
 
