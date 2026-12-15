@@ -217,15 +217,6 @@ EYE_STATS = [
     ("48%", "Urban Indian children forecast<br>to be short-sighted by 2050"),
 ]
 
-EYE_PLAYERS = [
-    ("EssilorLuxottica", "The world’s largest eyewear group, behind Ray-Ban, Oakley, Persol and Oliver Peoples and licensed eyewear for houses such as Prada and Chanel. In India it works with Reliance to run LensCrafters franchises, and in 2026 it began rolling out its Stellest myopia-control lenses from the metros to cities such as Pune, Kochi and Chandigarh.", "France · Italy"),
-    ("Kering Eyewear", "Designs and makes eyewear for around 15 brands, including Gucci, Saint Laurent, Bottega Veneta and Cartier, whose frames it has produced since 2017 at Cartier’s own eyewear workshop in France. It runs its India business from an office at Worldmark 1, Aerocity, New Delhi.", "France"),
-    ("The specialist distributors", "Much international luxury eyewear reaches Indian opticians through specialists. Eternity Lifestyles, founded in 1988, is credited with introducing Bulgari and Chanel eyewear to India and has since handled names such as Chrome Hearts, DITA and Maybach.", "India"),
-    ("Titan Eye+", "Tata’s eyecare chain ran 108 premium stores by late 2024 and opened a Bengaluru flagship with more than 20 international labels, including Cartier, Gucci and Tom Ford. Its RUNWAY stores sell only premium sunglasses, a segment Titan sizes at about ₹800 crore.", "India"),
-    ("Lenskart", "Listed on the stock market in November 2025. It bought a majority of Japan’s OWNDAYS in 2022 for about US$400 million, runs the premium John Jacobs label, and is building a ₹1,500 crore plant in Telangana billed as the world’s largest eyewear factory.", "India"),
-    ("The independent optician", "Family-run opticians in Mumbai, Delhi, Bengaluru, Hyderabad and a growing list of smaller cities still sell most luxury frames: chosen in person, fitted by an optometrist and serviced for years. This is where independent design houses belong.", "Everywhere"),
-]
-
 EYE_STORIES = [
     ("ai-eyewear-jewel", "Eyewear is the new jewellery",
      "In a country that buys gold by the tonne, it was only a matter of time before frames were bought the way jewellery is. Clients now ask about metals, plating and stones: gold-toned stainless steel and titanium, hand-polished acetate, a discreet sparkle on the temple. Cartier’s eyewear, made in France by Kering Eyewear, sits naturally beside the watch and the bracelet. For many Indian buyers, a pair of glasses is a piece they wear every single day, and they want it to feel precious.",
@@ -437,6 +428,7 @@ section.alt .li-card{background:var(--bg-2)}
 .li-fig{margin:0}
 .li-img{aspect-ratio:4/3;overflow:hidden;background:#e9e6e0}
 .li-gallery.tall .li-img{aspect-ratio:3/4}
+.li-gallery.tall .li-img img{object-position:50% 15%}
 .li-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
 .li-fig:hover .li-img img{transform:scale(1.03)}
 .li-fig figcaption{margin-top:10px;display:flex;flex-direction:column;gap:3px}
@@ -607,13 +599,6 @@ def build():
   </div>
 </section>
 
-<section id="eyeplayers">
-  {head("Who sells it", "The groups, the chains<br>and the independents")}
-  <div class="wrap">
-    {cards(EYE_PLAYERS)}
-  </div>
-</section>
-
 <section id="eyestories">
   {head("Stories", "Six stories shaping<br>luxury eyewear in India")}
   <div class="wrap">
@@ -629,7 +614,7 @@ def build():
   {head("Faces &amp; frames", "Eyewear as a statement")}
   <div class="wrap">
     {gallery([("ai-eyewear-woman", "Sculptural sunglasses, a silk saree and a palace terrace"),
-              ("ai-eyewear-fitting", "Every luxury frame is still fitted by hand")], "two")}
+              ("ai-eyewear-fitting", "Fine rose-gold frames, minimal jewellery and modern tailoring")], "two tall")}
     <div class="li-spot">
       <div class="li-spot-mark{' photo' if has('kjo-cannes-sunglasses') else ''}">{'<img src="images/luxury-india/kjo-cannes-sunglasses.jpg" alt="Karan Johar in tinted sunglasses at Cannes, 2025" loading="lazy">' if has('kjo-cannes-sunglasses') else ''}<svg viewBox="0 0 340 120" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M14 34 C14 22 22 18 36 18 H136 C150 18 156 24 154 40 L148 78 C145 96 132 104 112 104 H62 C38 104 24 94 20 76 Z"/><path d="M326 34 C326 22 318 18 304 18 H204 C190 18 184 24 186 40 L192 78 C195 96 208 104 228 104 H278 C302 104 316 94 320 76 Z"/><path d="M154 38 C162 30 178 30 186 38"/><path d="M14 30 L2 26"/><path d="M326 30 L338 26"/></svg><span>Eyewear spotlight</span><b>Karan Johar</b></div>
       <div class="li-spot-body"><p class="li-card-tag">{KJO[0]}</p><p>{KJO[1]}</p>{('<p class="li-src">Pictured at the 2025 Cannes Film Festival. ' + credit_line('kjo-cannes-sunglasses') + '</p>') if has('kjo-cannes-sunglasses') else ''}</div>
