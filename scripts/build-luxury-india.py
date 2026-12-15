@@ -228,7 +228,7 @@ EYE_PLAYERS = [
 
 EYE_STORIES = [
     ("ai-eyewear-jewel", "Eyewear is the new jewellery",
-     "In a country that buys gold by the tonne, it was only a matter of time before frames were bought the way jewellery is. Clients now ask about metals, plating and stones: gold-toned titanium, hand-polished acetate, a discreet sparkle on the temple. Cartier’s eyewear, made in France by Kering Eyewear, sits naturally beside the watch and the bracelet. For many Indian buyers, a pair of glasses is a piece they wear every single day, and they want it to feel precious.",
+     "In a country that buys gold by the tonne, it was only a matter of time before frames were bought the way jewellery is. Clients now ask about metals, plating and stones: gold-toned stainless steel and titanium, hand-polished acetate, a discreet sparkle on the temple. Cartier’s eyewear, made in France by Kering Eyewear, sits naturally beside the watch and the bracelet. For many Indian buyers, a pair of glasses is a piece they wear every single day, and they want it to feel precious.",
      "Trend"),
     ("ai-eyewear-pool", "Sunglasses lead the way",
      "Two-thirds of India’s luxury eyewear spending goes on sunglasses. They are often a client’s first purchase from a luxury house: easier to buy than couture, worn on holiday, at destination weddings and through a long Indian summer. Resort travel keeps demand high, and a good pair of sunglasses travels in every carry-on.",
@@ -243,7 +243,7 @@ EYE_STORIES = [
      "Counterfeits and cheaper look-alikes are among the biggest challenges for luxury eyewear in India. The answer is craft that can be seen and service that can’t be copied: hand-finished acetate, precise hinges, authorised stockists, proper warranties and after-care such as MYKITA’s MYCARE service, which offers free cleaning, adjustments and replacement parts.",
      "Craft"),
     ("ai-eyewear-man", "The menswear moment",
-     "Indian men have discovered eyewear as their signature accessory. A fine titanium frame with a bandhgala at a wedding, sculptural sunglasses on a film set, a classic acetate in the boardroom: for many men, eyewear is the one luxury item they wear every day. Grooms now choose frames for the wedding the way they once chose a watch.",
+     "Indian men have discovered eyewear as their signature accessory. A fine stainless steel and titanium frame with a bandhgala at a wedding, sculptural sunglasses on a film set, a classic acetate in the boardroom: for many men, eyewear is the one luxury item they wear every day. Grooms now choose frames for the wedding the way they once chose a watch.",
      "Style"),
 ]
 

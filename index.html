@@ -1623,6 +1623,41 @@
     .cfs-cap { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--rule); }
     .cfs-cap b { font-family: var(--serif); font-size: 20px; font-weight: 400; letter-spacing: 0.06em; color: var(--ink); }
     .cfs-cap span { font-size: 9.5px; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); }
+    /* ── Brand stores ── */
+    #brand-stores { padding-bottom: 110px; }
+    .bs-wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+    .bs-lede { max-width: 620px; margin: 0 0 56px; }
+    .bs-brand { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin: 0 0 22px; padding-top: 18px; border-top: 1px solid var(--rule); }
+    .bs-brand h3 { font-family: var(--serif); font-weight: 300; font-size: clamp(26px, 2.6vw, 38px); letter-spacing: 0.04em; margin: 0; }
+    .bs-brand p { font-size: 12.5px; line-height: 1.8; font-weight: 300; color: var(--ink-soft); max-width: 560px; margin: 0; }
+    .bs-tile { position: relative; margin: 0; overflow: hidden; background: #f2f0ec; }
+    .bs-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s ease; }
+    .bs-tile:hover img { transform: scale(1.03); }
+    .bs-tile figcaption { position: absolute; left: 14px; bottom: 12px; font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.45); }
+    .bs-mykita { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 230px; gap: 10px; margin-bottom: 72px; }
+    .bs-mykita .bs-tile { grid-column: span 2; }
+    .bs-mykita .bs-tile.bs-big { grid-column: span 4; grid-row: span 2; }
+    .bs-glco { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 72px; }
+    .bs-glco .bs-tile { aspect-ratio: 4 / 3; }
+    .bs-vava { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: center; }
+    .bs-vava .bs-tile { aspect-ratio: 4 / 5; max-width: 300px; }
+    .bs-src { margin-top: 36px; font-size: 9.5px; letter-spacing: 0.12em; color: var(--mid); }
+    @media (max-width: 1000px) {
+      .bs-mykita { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; }
+      .bs-mykita .bs-tile { grid-column: span 1; }
+      .bs-mykita .bs-tile.bs-big { grid-column: span 2; grid-row: span 2; }
+      .bs-glco { grid-template-columns: 1fr 1fr; }
+      .bs-glco .bs-tile:first-child { grid-column: span 2; aspect-ratio: 16 / 9; }
+      .bs-mykita .bs-tile:last-child { grid-column: span 2; }
+    }
+    @media (max-width: 600px) {
+      #brand-stores { padding-bottom: 72px; }
+      .bs-mykita { grid-auto-rows: 130px; gap: 6px; }
+      .bs-glco { gap: 6px; }
+      .bs-vava { grid-template-columns: 1fr; gap: 20px; }
+      .bs-vava .bs-tile { max-width: 220px; }
+      .bs-tile figcaption { left: 10px; bottom: 8px; font-size: 8px; letter-spacing: 0.12em; }
+    }
     .cfs-lede { max-width: 920px; margin: 0 auto 40px; padding: 0 var(--gutter); }
     .cfs-lede .brand-p { max-width: 560px; }
     @media (max-width: 1000px) { .cfs, .cfs-lede { padding: 0 28px; } .cfs { gap: 24px; } }
@@ -2315,6 +2350,57 @@
         </div>
         <figcaption class="cfs-cap"><b>Garrett Leight</b><span>California Optical · Film © GLCO</span></figcaption>
       </figure>
+  </div>
+</section>
+
+<!-- ══════════ BRAND STORES ══════════ -->
+<section id="brand-stores">
+  <div class="sec-head">
+    <div>
+      <p class="eyebrow rule-line">Inside the Houses</p>
+      <h2>The Brand Stores</h2>
+    </div>
+    <p class="sec-head-right">MYKITA · Garrett Leight · VAVA</p>
+  </div>
+  <div class="bs-wrap">
+    <p class="brand-p bs-lede">
+      Each house runs a small number of its own stores, designed as carefully as the frames.
+      They set the standard for how the collections should be seen, and they inspire the opticians who carry them in India.
+    </p>
+
+    <div class="bs-brand">
+      <h3>MYKITA Shops</h3>
+      <p>Thirteen MYKITA shops, from Berlin, Hamburg and Munich to Los Angeles, New York, Tokyo, Osaka, Fukuoka, Taipei and Bangkok.
+      Every interior is a clean white backdrop for the collection, with the frames lined up on the walls.</p>
+    </div>
+    <div class="bs-mykita">
+      <figure class="bs-tile bs-big"><img src="images/Stores/mykita-shop-2.jpg" alt="MYKITA shop interior with the illuminated MYKITA sign and white frame walls" loading="lazy"></figure>
+      <figure class="bs-tile"><img src="images/Stores/mykita-shop-nyc-soho.jpg" alt="MYKITA shop in New York Soho with red-framed display units" loading="lazy"><figcaption>New York · Soho</figcaption></figure>
+      <figure class="bs-tile"><img src="images/Stores/mykita-shop-bangkok.jpg" alt="MYKITA shop in Bangkok with green display cabinets" loading="lazy"><figcaption>Bangkok · Langsuan</figcaption></figure>
+      <figure class="bs-tile"><img src="images/Stores/mykita-shop-1.jpg" alt="MYKITA shop façade with arched windows" loading="lazy"></figure>
+      <figure class="bs-tile"><img src="images/Stores/mykita-shop-4.jpg" alt="MYKITA shop with a white façade" loading="lazy"></figure>
+      <figure class="bs-tile"><img src="images/Stores/mykita-shop-3.jpg" alt="White MYKITA shop interior with frames along curved walls" loading="lazy"></figure>
+    </div>
+
+    <div class="bs-brand">
+      <h3>Garrett Leight Stores</h3>
+      <p>Born on Abbot Kinney Boulevard in Venice, California, Garrett Leight now has its own stores across Los Angeles,
+      San Francisco, New York and Austin. Warm wood, plants and sunlight, like the frames.</p>
+    </div>
+    <div class="bs-glco">
+      <figure class="bs-tile"><img src="images/Stores/glco-venice.jpg" alt="Garrett Leight store on Abbot Kinney, Venice" loading="lazy"><figcaption>Venice · Abbot Kinney</figcaption></figure>
+      <figure class="bs-tile"><img src="images/Stores/glco-labrea.jpg" alt="Garrett Leight store on La Brea, Los Angeles" loading="lazy"><figcaption>Los Angeles · La Brea</figcaption></figure>
+      <figure class="bs-tile"><img src="images/Stores/glco-mulberry.jpg" alt="Garrett Leight store on Mulberry Street, New York" loading="lazy"><figcaption>New York · Mulberry</figcaption></figure>
+    </div>
+
+    <div class="bs-vava">
+      <figure class="bs-tile"><img src="images/Stores/vava-porto.jpg" alt="VAVA flagship store in Porto" loading="lazy"><figcaption>Porto</figcaption></figure>
+      <div class="bs-brand" style="border-top:0;padding-top:0;flex-direction:column;align-items:flex-start;gap:12px">
+        <h3>VAVA Flagship, Porto</h3>
+        <p>Three floors on Rua de Passos Manuel, with the full collection, an in-house eye clinic and a lens-fitting lab.</p>
+      </div>
+    </div>
+    <p class="bs-src">Store photography © MYKITA, Garrett Leight California Optical and VAVA Eyewear.</p>
   </div>
 </section>
 
