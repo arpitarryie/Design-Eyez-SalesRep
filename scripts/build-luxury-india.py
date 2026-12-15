@@ -23,7 +23,7 @@ def has(key):
 def credit_line(key):
     c = CREDITS[key]
     if c.get("ai"):
-        return "AI-generated image, created with Canva for design.eyez. Not a real person or piece."
+        return ""
     return (f'Photo: <a href="{E(c["source"])}" target="_blank" rel="noopener">{E(c["author"])}</a>, '
             f'<a href="{E(c["license_url"])}" target="_blank" rel="noopener">{E(c["license"])}</a>, via Wikimedia Commons')
 
@@ -34,7 +34,7 @@ def fig(key, caption, cls="", ratio=None):
     style = f' style="aspect-ratio:{ratio}"' if ratio else ""
     return (f'<figure class="li-fig {cls}"><div class="li-img"{style}>'
             f'<img src="images/luxury-india/{key}.jpg" alt="{E(caption)}" loading="lazy"></div>'
-            f'<figcaption><span>{caption}</span><small>{credit_line(key)}</small></figcaption></figure>')
+            f'<figcaption><span>{caption}</span>' + (f'<small>{credit_line(key)}</small>' if credit_line(key) else '') + '</figcaption></figure>')
 
 
 def gallery(items, cls=""):
@@ -558,10 +558,6 @@ def build():
               ("sabyasachi-lfw", "Sabyasachi Mukherjee takes his bow at a Lakmé Fashion Week grand finale"),
               ("lfw-rahul-mishra", "Rahul Mishra’s show, the grand finale of Lakmé Fashion Week 2024"),
               ("lfw-manish-malhotra", "On the runway for Manish Malhotra, Lakmé Fashion Week 2018")], "four")}
-    <p class="li-sub">Karigari: the handwork behind Indian couture</p>
-    {gallery([("lehenga-velvet", "Red velvet lehenga, hand-embroidered in gold"),
-              ("zardozi", "Zardozi: metallic thread embroidery, stitch by stitch"),
-              ("bridal-outfit", "A gold-embroidered wedding outfit from Delhi, now in the Honolulu Museum of Art")])}
   </div>
 </section>
 
@@ -604,7 +600,7 @@ def build():
     {gallery([("umaid-moon", "Umaid Bhawan Palace under a full moon"),
                               ("rambagh-courtyard", "Rambagh Palace, Jaipur: the former maharaja’s residence, now a hotel and wedding destination"),
                               ("rambagh-thali", "A royal Rajasthani thali, served in silver at Rambagh Palace")])}
-    <p class="li-sub">The bride: couture, crystal and heirloom jewels · AI-generated imagery</p>
+    <p class="li-sub">The bride: couture, crystal and heirloom jewels</p>
     {gallery([("ai-bride-blush", "Blush-pink lehenga in crystal and pearl, with polki and emerald necklaces"),
               ("ai-bride-blue", "Powder-blue lehenga with an uncut-diamond choker and pearl rani haar"),
               ("ai-bride-mandap", "Sage-green couture beneath a pastel floral mandap")], "tall")}
@@ -621,7 +617,7 @@ def build():
     it cuts and polishes most of the world’s diamonds, is one of the two largest buyers of gold, and Jaipur is a global hub for coloured gemstones.
     India’s jewels have also shaped European high jewellery for a century.</p>
     {cards(JEWELLERY)}
-    <p class="li-sub">Indian high jewellery · AI-generated imagery</p>
+    <p class="li-sub">Indian high jewellery</p>
     {gallery([("ai-jewel-polki", "A polki diamond and emerald bridal set with pearl drops"),
               ("ai-jewel-choker", "Kundan and pastel meenakari choker with pink spinels and pearls"),
               ("ai-jewel-ranihaar", "A layered rani haar of diamonds, pearls and pink tourmaline")], "sq")}
@@ -667,7 +663,7 @@ def build():
     <p class="li-disclaimer">Compiled by design.eyez in {UPDATED} from public reports, company announcements and news coverage. Figures are estimates
     from the cited sources and may differ between them. Where sources disagree, this page gives a range or the most cited figure.
     Brand names are trademarks of their owners. design.eyez is independent and not affiliated with the brands, groups or people
-    mentioned other than the eyewear houses it represents. Photos are used under the free licences shown with each one; images marked AI-generated were created for this page and do not show real people or pieces. Photos of public figures show them at public events; their inclusion does not imply any endorsement of, or connection with, design.eyez.</p>
+    mentioned other than the eyewear houses it represents. Photos are used under the free licences shown with each one; the bridal and jewellery images are AI-generated illustrations created for this page. Photos of public figures show them at public events; their inclusion does not imply any endorsement of, or connection with, design.eyez.</p>
   </div>
 </section>
 
