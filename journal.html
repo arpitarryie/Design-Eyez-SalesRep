@@ -149,7 +149,7 @@ dialog::backdrop{background:rgba(22,22,22,.72)}
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
     return m ? (+m[3]) + ' ' + months[+m[2] - 1] + ' ' + m[1] : '';
   }
-  function slug(p) { return (p.date || '').slice(0, 10); }
+  function slug(p) { return p.id ? String(p.id) : (p.date || '').slice(0, 10); }   // optional "id" lets two notes share a date
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
 
   function card(p, i) {
@@ -214,7 +214,7 @@ dialog::backdrop{background:rgba(22,22,22,.72)}
     .then(function (d) {
       if (d.profile) document.getElementById('follow').href = d.profile;
       posts = (d.posts || []).filter(function (p) { return p && p.title; })
-        .sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+        .sort(function (a, b) { return String(b.date).localeCompare(String(a.date)) || String(b.id || '').localeCompare(String(a.id || '')); });
       if (!posts.length) { empty.hidden = false; return; }
       draw();
       var h = location.hash.slice(1);
