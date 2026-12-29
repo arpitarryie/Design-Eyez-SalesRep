@@ -1,4 +1,17 @@
 {
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/shop", "destination": "https://design-eyez.onrender.com/shop" },
+    { "source": "/shop/:path*", "destination": "https://design-eyez.onrender.com/shop/:path*" },
+    { "source": "/login", "destination": "https://design-eyez.onrender.com/login" },
+    { "source": "/auth/:path*", "destination": "https://design-eyez.onrender.com/auth/:path*" },
+    { "source": "/admin", "destination": "https://design-eyez.onrender.com/admin" },
+    { "source": "/admin/:path*", "destination": "https://design-eyez.onrender.com/admin/:path*" },
+    { "source": "/wishlist", "destination": "https://design-eyez.onrender.com/wishlist" },
+    { "source": "/history", "destination": "https://design-eyez.onrender.com/history" },
+    { "source": "/api/:path*", "destination": "https://design-eyez.onrender.com/api/:path*" },
+    { "source": "/static/:path*", "destination": "https://design-eyez.onrender.com/static/:path*" }
+  ],
   "headers": [
     {
       "source": "/images/General/(.*\\.mp4)",
