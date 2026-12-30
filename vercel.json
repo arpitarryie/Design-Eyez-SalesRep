@@ -2,9 +2,9 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "salesrep.designeyez.in" }],
-      "destination": "https://www.designeyez.in/:path*",
+      "destination": "https://www.designeyez.in/$1",
       "permanent": true
     }
   ],
