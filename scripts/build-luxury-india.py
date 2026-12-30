@@ -803,11 +803,11 @@ def build():
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Luxury in India {UPDATED[-4:]}: market, malls, brands, designers &amp; weddings | design.eyez</title>
 <meta name="description" content="A design.eyez briefing on luxury in India: market size, wealth, luxury malls and high streets, LVMH, Kering and Richemont, Indian ambassadors and designers, weddings, watches, eyewear and the outlook.">
-<link rel="canonical" href="https://salesrep.designeyez.in/luxury-india.html">
+<link rel="canonical" href="https://www.designeyez.in/luxury-india.html">
 <meta property="og:title" content="Luxury in India — a design.eyez briefing">
 <meta property="og:description" content="Numbers, new stores and malls, the people and designers, and where Indian luxury goes next.">
-<meta property="og:url" content="https://salesrep.designeyez.in/luxury-india.html">
-{'<meta property="og:image" content="https://salesrep.designeyez.in/images/luxury-india/' + hero_key + '.jpg">' if hero_key else ''}
+<meta property="og:url" content="https://www.designeyez.in/luxury-india.html">
+{'<meta property="og:image" content="https://www.designeyez.in/images/luxury-india/' + hero_key + '.jpg">' if hero_key else ''}
 <meta property="og:type" content="article">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -6,4 +6,4 @@ Disallow: /login
 Disallow: /auth/
 Disallow: /api/
 
-Sitemap: https://salesrep.designeyez.in/sitemap.xml
+Sitemap: https://www.designeyez.in/sitemap.xml
