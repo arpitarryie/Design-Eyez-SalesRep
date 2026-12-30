@@ -18,6 +18,12 @@ const clean = t => String(t).replace(/\p{Extended_Pictographic}|\uFE0F/gu, '').r
 const short = (t, n) => t.length <= n ? t : t.slice(0, n - 1).replace(/\s+\S*$/, '').replace(/[,;:.]$/, '') + '…';
 const img = p => (p.image && fs.existsSync(path.join(root, p.image)) ? p.image : '');
 
+// Optional "pages": 2 to 10 pictures to swipe through. The single "image" stays the preview picture.
+const pages = p => {
+  const list = (Array.isArray(p.pages) ? p.pages : []).filter(f => /^images\/journal\/[\w-]+\.jpg$/.test(f) && fs.existsSync(path.join(root, f))).slice(0, 10);
+  return list.length > 1 ? list : [];
+};
+
 const journal = JSON.parse(fs.readFileSync(path.join(root, 'data/journal.json'), 'utf8'));
 const seen = new Set();
 const posts = (journal.posts || [])
@@ -45,10 +51,60 @@ function body(text) {
   return html.join('\n');
 }
 
+// Only the first page loads with the note; each next one is fetched just before it is needed.
+const BLANK = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221080%22 height=%221350%22/%3E';
+const gallery = (list, title) => `<div class="art gal" role="group" aria-roledescription="carousel" aria-label="${esc(title)}, ${list.length} pages">
+      <div class="track" tabindex="0" aria-label="Pages">${list.map((f, n) => `<img ${n ? `src="${BLANK}" data-src` : 'src'}="/${esc(f)}" alt="${esc(title)}, page ${n + 1} of ${list.length}" width="1080" height="1350">`).join('')}</div>
+      <div class="ctl"><button type="button" class="go" data-go="-1" aria-label="Previous page" disabled>←</button>
+        <div class="dots">${list.map((f, n) => `<button type="button" data-to="${n}" aria-label="Page ${n + 1} of ${list.length}"${n ? '' : ' aria-current="true"'}></button>`).join('')}</div>
+        <button type="button" class="go" data-go="1" aria-label="Next page">→</button></div>
+    </div>`;
+const galCss = `
+.track{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.note .track img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always}
+.ctl{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.go{width:44px;height:44px;font-size:20px;color:var(--tort)}.go:disabled{opacity:.3;cursor:default}
+.dots{display:flex}.dots button{width:24px;height:44px;display:grid;place-items:center}
+.dots button::before{content:"";width:7px;height:7px;border-radius:50%;border:1px solid var(--tort)}
+.dots [aria-current]::before{background:var(--tort)}
+.track:focus-visible,.ctl button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media (max-width:760px){.dots button{width:22px}}`;
+const galJs = `<script>
+(function () {
+  var g = document.querySelector('.gal'), t = g.querySelector('.track'), im = [].slice.call(t.children), at = 0, ready = false;
+  var dots = g.querySelectorAll('[data-to]'), go = g.querySelectorAll('[data-go]');
+  function step() { return t.clientWidth + 8; }                               // 8 = the gap between pages
+  function load(i) { var m = im[i]; if (m && m.dataset.src) { m.src = m.dataset.src; m.removeAttribute('data-src'); } }
+  function show(i) {
+    at = i; load(i); if (ready) load(i + 1);
+    dots.forEach(function (d, k) { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    go[0].disabled = i === 0; go[1].disabled = i === im.length - 1;
+  }
+  function to(i) {
+    i = Math.max(0, Math.min(im.length - 1, i)); load(i);
+    t.scrollTo({ left: i * step(), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  }
+  t.addEventListener('scroll', function () { var i = Math.round(t.scrollLeft / step()); if (i !== at) show(i); }, { passive: true });
+  g.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    to(b.dataset.to !== undefined ? +b.dataset.to : at + +b.dataset.go);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); to(at - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); to(at + 1); }
+  });
+  addEventListener('resize', function () { t.scrollLeft = at * step(); });
+  addEventListener('load', function () { ready = true; load(at + 1); });   // the next page only, once the note is on screen
+})();
+</script>
+`;
+
 const css = fs.readFileSync(path.join(root, 'journal.html'), 'utf8').match(/<style>([\s\S]*?)<\/style>/)[1].split('/* masthead */')[0];
 
 function page(p, i) {
-  const title = clean(p.title), pic = img(p), link = SITE + url(p);
+  const title = clean(p.title), pic = img(p), swipe = pages(p), link = SITE + url(p);
   const first = String(p.text || '').split('\n').map(s => s.trim()).find(s => s.length > 60 && !/^#/.test(s)) || title;
   const desc = short(first, 158), newer = posts[i - 1], older = posts[i + 1];
   const share = pic ? `${SITE}/${pic}` : `${SITE}/images/ChatGPT%20Image%20May%2022%2C%202026%20at%2012_28_53%20AM.png`;
@@ -99,7 +155,7 @@ h1{font-weight:200;font-size:clamp(30px,3.6vw,46px);line-height:1.15;margin:12px
 .also time{display:block;margin-bottom:4px}
 footer{margin-top:80px;background:var(--ink);color:rgba(243,238,228,.7);padding:34px 40px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
 @media (max-width:760px){:root{--gutter:20px}.nav{padding:0 20px}.nav .links{gap:18px}.nav a.back{letter-spacing:.12em}
-.note{grid-template-columns:1fr;gap:28px;padding-top:88px}.note .art{position:static}.also ul{grid-template-columns:1fr;gap:20px}footer{padding:28px 20px}}
+.note{grid-template-columns:1fr;gap:28px;padding-top:88px}.note .art{position:static}.also ul{grid-template-columns:1fr;gap:20px}footer{padding:28px 20px}}${swipe.length ? galCss : ''}
 </style>
 </head>
 <body>
@@ -108,8 +164,8 @@ footer{margin-top:80px;background:var(--ink);color:rgba(243,238,228,.7);padding:
   <div class="links"><a class="back" href="/journal.html">Journal</a><a class="back" href="/">Main site</a></div>
 </nav>
 <main class="wrap">
-  <article class="note${pic ? '' : ' noart'}">
-    ${pic ? `<div class="art"><img src="/${esc(pic)}" alt="${esc(title)}" width="1080" height="1350"></div>` : ''}
+  <article class="note${pic || swipe.length ? '' : ' noart'}">
+    ${swipe.length ? gallery(swipe, title) : pic ? `<div class="art"><img src="/${esc(pic)}" alt="${esc(title)}" width="1080" height="1350"></div>` : ''}
     <div>
       <time datetime="${p.date.slice(0, 10)}">${fmt(p.date)}</time>
       <h1>${esc(title)}</h1>
@@ -129,7 +185,7 @@ ${body(p.text)}
   ${more.length ? `<section class="also"><h2>More from the Journal</h2><ul>${more.map(o => `<li><a href="${url(o)}"><time>${fmt(o.date)}</time>${esc(clean(o.title))}</a></li>`).join('')}</ul></section>` : ''}
 </main>
 <footer><a href="/">design.eyez · Independent luxury eyewear representation, India</a><a href="/journal.html">All notes</a></footer>
-</body></html>
+${swipe.length ? galJs : ''}</body></html>
 `;
 }
 

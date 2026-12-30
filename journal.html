@@ -134,7 +134,8 @@ footer a:hover{color:var(--ivory)}
       var mk = new Image(); mk.src = 'images/brand/mark-ivory.svg'; mk.alt = ''; mk.loading = 'lazy';
       pic.appendChild(mk);
     }
-    var t = el('time', '', fmt(p.date)); t.setAttribute('datetime', (p.date || '').slice(0, 10));
+    var many = Array.isArray(p.pages) && p.pages.length > 1 ? ' · ' + p.pages.length + '\u00a0pages' : '';     // notes to swipe through
+    var t = el('time', '', fmt(p.date) + many); t.setAttribute('datetime', (p.date || '').slice(0, 10));
     b.appendChild(pic); b.appendChild(t); b.appendChild(el('h2', '', p.title));
     return b;
   }
