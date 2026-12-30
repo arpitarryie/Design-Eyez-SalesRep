@@ -58,32 +58,12 @@ main{padding:64px 0 24px}
 .follow a{color:var(--tort);border-bottom:1px solid currentColor;padding-bottom:2px}
 footer{margin-top:80px;background:var(--ink);color:rgba(243,238,228,.7);padding:34px 40px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
 footer a:hover{color:var(--ivory)}
-/* reader */
-dialog{border:0;padding:0;background:var(--ivory);color:var(--ink);width:min(1020px,94vw);max-height:92vh;margin:auto;overflow:auto;overscroll-behavior:contain}
-dialog::backdrop{background:rgba(22,22,22,.72)}
-.read{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
-.read .art{background:var(--ivory-2)}
-.read .art img{width:100%;height:auto}
-.read .body{padding:48px 44px 44px;display:flex;flex-direction:column}
-.read time{font-size:11px;font-weight:400;letter-spacing:.26em;text-transform:uppercase;color:var(--tort)}
-.read h3{font-weight:200;font-size:clamp(26px,3vw,38px);line-height:1.15;margin:12px 0 22px}
-.read .txt p{margin-bottom:1em;color:var(--soft);font-size:15.5px}
-.read .txt p.tags{font-size:12.5px;letter-spacing:.04em;color:var(--tort)}
-.read.noart{grid-template-columns:1fr}.read.noart .art{display:none}.read.noart .body{max-width:760px;margin:0 auto;width:100%}
-.read .li{margin-top:auto;padding-top:26px;font-size:11px;font-weight:400;letter-spacing:.24em;text-transform:uppercase}
-.read .li a{color:var(--tort);border-bottom:1px solid currentColor;padding-bottom:2px}
-.x{position:absolute;top:10px;right:14px;z-index:2;width:44px;height:44px;font-size:26px;line-height:1;color:var(--ink);background:rgba(243,238,228,.86);border-radius:50%}
-.nv{display:flex;gap:22px;margin-top:22px}
-.nv button{font-size:11px;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
-.nv button:hover:not(:disabled){color:var(--ink)}.nv button:disabled{opacity:.3;cursor:default}
 @media (max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){
  :root{--gutter:20px}
  .nav{padding:0 20px}.mast{padding:112px 0 52px}
  .grid{grid-template-columns:repeat(2,1fr);gap:30px 14px}
  .card h2{font-size:16px}.card time{font-size:10px;letter-spacing:.18em}
- .read{grid-template-columns:1fr}.read .body{padding:28px 22px 30px}
- dialog{width:100vw;max-height:100vh;height:100vh}
  footer{padding:28px 20px}
 }
 @media (prefers-reduced-motion:reduce){.card .pic img{transition:none}}
@@ -121,28 +101,14 @@ dialog::backdrop{background:rgba(22,22,22,.72)}
   <a href="#top">Back to top ↑</a>
 </footer>
 
-<dialog id="dlg" aria-label="Journal note">
-  <button class="x" id="x" type="button" aria-label="Close">×</button>
-  <div class="read">
-    <div class="art"><img id="d-img" alt=""></div>
-    <div class="body">
-      <time id="d-date"></time>
-      <h3 id="d-title"></h3>
-      <div class="txt" id="d-txt"></div>
-      <p class="li" id="d-li"><a target="_blank" rel="noopener">Read on LinkedIn ↗</a></p>
-      <div class="nv"><button type="button" id="d-new">← Newer</button><button type="button" id="d-old">Older →</button></div>
-    </div>
-  </div>
-</dialog>
-
 <script>
 /* Reads data/journal.json: { "profile": "...", "posts": [ {date, title, text, image, link} ] }, newest first.
    Only the first PAGE cards are drawn; the rest come with "Show more", so the page stays quick as notes add up.
-   Pictures load lazily at card size. */
+   Pictures load lazily at card size. Every note has its own page, /journal/<id or date>.html, made on
+   each deploy by scripts/build-journal.mjs. */
 (function () {
-  var PAGE = 12, posts = [], shown = 0, cur = -1;
+  var PAGE = 12, posts = [], shown = 0;
   var grid = document.getElementById('grid'), more = document.getElementById('more'), empty = document.getElementById('empty');
-  var dlg = document.getElementById('dlg');
   var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
   function fmt(iso) {
@@ -150,10 +116,11 @@ dialog::backdrop{background:rgba(22,22,22,.72)}
     return m ? (+m[3]) + ' ' + months[+m[2] - 1] + ' ' + m[1] : '';
   }
   function slug(p) { return p.id ? String(p.id) : (p.date || '').slice(0, 10); }   // optional "id" lets two notes share a date
+  function page(p) { return '/journal/' + slug(p) + '.html'; }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
 
   function card(p, i) {
-    var b = el('button', 'card'); b.type = 'button';
+    var b = el('a', 'card'); b.href = page(p);
     var pic = el('div', 'pic');
     if (p.image) {
       var im = new Image();
@@ -167,9 +134,8 @@ dialog::backdrop{background:rgba(22,22,22,.72)}
       var mk = new Image(); mk.src = 'images/brand/mark-ivory.svg'; mk.alt = ''; mk.loading = 'lazy';
       pic.appendChild(mk);
     }
-    var t = el('time', '', fmt(p.date)); t.setAttribute('datetime', slug(p));
+    var t = el('time', '', fmt(p.date)); t.setAttribute('datetime', (p.date || '').slice(0, 10));
     b.appendChild(pic); b.appendChild(t); b.appendChild(el('h2', '', p.title));
-    b.addEventListener('click', function () { open(i); });
     return b;
   }
   function draw() {
@@ -177,36 +143,7 @@ dialog::backdrop{background:rgba(22,22,22,.72)}
     for (var i = shown; i < end; i++) grid.appendChild(card(posts[i], i));
     shown = end; more.hidden = shown >= posts.length;
   }
-  function open(i) {
-    var p = posts[i]; if (!p) return; cur = i;
-    var di = document.getElementById('d-img');
-    if (p.image) { di.src = p.image; di.alt = p.title || ''; } else { di.removeAttribute('src'); }
-    document.querySelector('.read').classList.toggle('noart', !p.image);
-    document.getElementById('d-date').textContent = fmt(p.date);
-    document.getElementById('d-title').textContent = p.title || '';
-    var box = document.getElementById('d-txt'); box.textContent = '';
-    String(p.text || '').split(/\n\s*\n/).forEach(function (s) { if (s.trim()) box.appendChild(el('p', /^#/.test(s.trim()) ? 'tags' : '', s.trim())); });
-    var li = document.getElementById('d-li'); li.hidden = !p.link;
-    if (p.link) li.firstChild.href = p.link;
-    document.getElementById('d-new').disabled = i === 0;
-    document.getElementById('d-old').disabled = i === posts.length - 1;
-    if (!dlg.open) (dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''));
-    dlg.scrollTop = 0;
-    history.replaceState(null, '', '#' + slug(p));
-  }
-  function close() { if (dlg.open) dlg.close(); history.replaceState(null, '', location.pathname + location.search); }
-
   more.addEventListener('click', draw);
-  document.getElementById('x').addEventListener('click', close);
-  document.getElementById('d-new').addEventListener('click', function () { open(cur - 1); });
-  document.getElementById('d-old').addEventListener('click', function () { open(cur + 1); });
-  dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
-  dlg.addEventListener('cancel', function () { history.replaceState(null, '', location.pathname + location.search); });
-  document.addEventListener('keydown', function (e) {
-    if (!dlg.open) return;
-    if (e.key === 'ArrowLeft' && cur > 0) open(cur - 1);
-    if (e.key === 'ArrowRight' && cur < posts.length - 1) open(cur + 1);
-  });
 
   fetch('data/journal.json', { cache: 'no-cache' })
     .then(function (r) { return r.ok ? r.json() : { posts: [] }; })
@@ -216,12 +153,9 @@ dialog::backdrop{background:rgba(22,22,22,.72)}
       posts = (d.posts || []).filter(function (p) { return p && p.title; })
         .sort(function (a, b) { return String(b.date).localeCompare(String(a.date)) || String(b.id || '').localeCompare(String(a.id || '')); });
       if (!posts.length) { empty.hidden = false; return; }
+      var h = location.hash.slice(1);                        // older links: journal.html#2026-12-26
+      if (h && posts.some(function (p) { return slug(p) === h; })) { location.replace('/journal/' + h + '.html'); return; }
       draw();
-      var h = location.hash.slice(1);
-      if (h) {
-        var k = posts.findIndex(function (p) { return slug(p) === h; });
-        if (k >= 0) { while (shown <= k) draw(); open(k); }
-      }
     });
 })();
 </script>
