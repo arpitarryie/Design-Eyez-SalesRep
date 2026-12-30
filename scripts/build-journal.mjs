@@ -21,7 +21,7 @@ const img = p => (p.image && fs.existsSync(path.join(root, p.image)) ? p.image :
 const journal = JSON.parse(fs.readFileSync(path.join(root, 'data/journal.json'), 'utf8'));
 const seen = new Set();
 const posts = (journal.posts || [])
-  .filter(p => p && p.title && /^\d{4}-\d{2}-\d{2}/.test(p.date || '') && /^[\w-]+$/.test(key(p)) && !seen.has(key(p)) && seen.add(key(p)))
+  .filter(p => p && p.title && /^\d{4}-\d{2}-\d{2}/.test(p.date || '') && !isNaN(Date.parse(String(p.date).slice(0, 10))) && /^[\w-]+$/.test(key(p)) && !seen.has(key(p)) && seen.add(key(p)))
   .sort((a, b) => b.date.localeCompare(a.date) || String(b.id || '').localeCompare(String(a.id || '')));
 const url = p => `/journal/${key(p)}.html`;
 
