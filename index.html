@@ -1681,21 +1681,27 @@
     /* ─── ON INSTAGRAM (brand profile embeds, loaded when scrolled into view) ─── */
     #on-instagram { padding: 0 0 110px; }
     .ig-wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-    .ig-grid { display: grid; grid-template-columns: 1.4fr 1fr .9fr; gap: 28px; align-items: start; }
-    .ig-card { background: var(--bg-2, #f7f7f5); border: 1px solid var(--rule); display: flex; flex-direction: column; }
-    .ig-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; padding: 16px 18px 12px; }
-    .ig-top h3 { white-space: nowrap; font-family: var(--serif); font-weight: 300; font-size: 22px; letter-spacing: .04em; }
-    .ig-top a { font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: var(--mid); white-space: nowrap; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+    .ig-grid { display: grid; grid-template-columns: 1.4fr 1fr .9fr; gap: 20px; align-items: start; max-width: 740px; margin: 0 auto; }
+    .ig-card { background: var(--bg-2, #f7f7f5); border: 1px solid var(--rule); min-width: 0; }
+    .ig-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 11px 13px 9px; }
+    .ig-top h3 { white-space: nowrap; font-family: var(--serif); font-weight: 300; font-size: 18px; letter-spacing: .03em; }
+    .ig-top a { font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--mid); white-space: nowrap; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
     .ig-top a:hover { color: var(--warm); }
-    .ig-card iframe { width: 100%; height: 620px; border: 0; background: #fff; display: block; }
-    .ig-mykita iframe { height: 700px; }
-    .ig-vava iframe { height: 540px; }
-    .ig-credit { margin-top: 18px; font-size: 10px; letter-spacing: .08em; color: var(--mid); }
+    /* The profile is drawn at 125% and shown at 80%, so both rows of posts fit the small panel */
+    .ig-view { height: 280px; overflow: hidden; background: #fff; }
+    .ig-mykita .ig-view { height: 318px; }
+    .ig-vava .ig-view { height: 262px; }
+    .ig-view iframe { width: 125%; height: 125%; border: 0; display: block; transform: scale(.8); transform-origin: 0 0; }
+    .ig-credit { margin-top: 16px; text-align: center; font-size: 10px; letter-spacing: .08em; color: var(--mid); }
     @media (max-width: 900px) {
       #on-instagram { padding-bottom: 72px; }
       .ig-wrap { padding: 0 20px; }
-      .ig-grid { grid-template-columns: 1fr; gap: 20px; }
-      .ig-card iframe, .ig-mykita iframe, .ig-vava iframe { height: 480px; }
+      /* phones: one row to swipe; the next panel peeks in and loads only when reached */
+      .ig-grid { display: flex; gap: 12px; margin: 0 -20px; padding: 0 20px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 20px; scrollbar-width: none; }
+      .ig-grid::-webkit-scrollbar { display: none; }
+      .ig-card { flex: 0 0 212px; scroll-snap-align: start; }
+      .ig-mykita { flex-basis: 262px; }
+      .ig-view, .ig-mykita .ig-view, .ig-vava .ig-view { height: 300px; }
     }
 
     /* ─── PHONE & TABLET MENU · replaces the top links below 1001px ─── */
@@ -2477,16 +2483,16 @@
   <div class="ig-wrap">
     <div class="ig-grid">
       <article class="ig-card ig-mykita">
-        <div class="ig-top"><h3>MYKITA</h3><a href="https://www.instagram.com/mykitaofficial/" target="_blank" rel="noopener">Follow @mykitaofficial ↗</a></div>
-        <iframe data-src="https://www.instagram.com/mykitaofficial/embed/" title="MYKITA on Instagram" scrolling="yes" loading="lazy"></iframe>
+        <div class="ig-top"><h3>MYKITA</h3><a href="https://www.instagram.com/mykitaofficial/" target="_blank" rel="noopener" aria-label="Follow @mykitaofficial on Instagram">Follow ↗</a></div>
+        <div class="ig-view"><iframe data-src="https://www.instagram.com/mykitaofficial/embed/" title="MYKITA on Instagram" scrolling="no" loading="lazy"></iframe></div>
       </article>
       <article class="ig-card ig-glco">
-        <div class="ig-top"><h3>Garrett Leight</h3><a href="https://www.instagram.com/garrettleight/" target="_blank" rel="noopener">Follow @garrettleight ↗</a></div>
-        <iframe data-src="https://www.instagram.com/garrettleight/embed/" title="Garrett Leight on Instagram" scrolling="yes" loading="lazy"></iframe>
+        <div class="ig-top"><h3>Garrett Leight</h3><a href="https://www.instagram.com/garrettleight/" target="_blank" rel="noopener" aria-label="Follow @garrettleight on Instagram">Follow ↗</a></div>
+        <div class="ig-view"><iframe data-src="https://www.instagram.com/garrettleight/embed/" title="Garrett Leight on Instagram" scrolling="no" loading="lazy"></iframe></div>
       </article>
       <article class="ig-card ig-vava">
-        <div class="ig-top"><h3>VAVA</h3><a href="https://www.instagram.com/vavaeyewear/" target="_blank" rel="noopener">Follow @vavaeyewear ↗</a></div>
-        <iframe data-src="https://www.instagram.com/vavaeyewear/embed/" title="VAVA on Instagram" scrolling="yes" loading="lazy"></iframe>
+        <div class="ig-top"><h3>VAVA</h3><a href="https://www.instagram.com/vavaeyewear/" target="_blank" rel="noopener" aria-label="Follow @vavaeyewear on Instagram">Follow ↗</a></div>
+        <div class="ig-view"><iframe data-src="https://www.instagram.com/vavaeyewear/embed/" title="VAVA on Instagram" scrolling="no" loading="lazy"></iframe></div>
       </article>
     </div>
     <p class="ig-credit">Posts shown are by the brands, from their public Instagram profiles.</p>
@@ -3286,14 +3292,15 @@ fetch('/api/shop-status')
     if (d.published === true) document.querySelectorAll('[data-shop]').forEach(function (e) { e.hidden = false; });
   }).catch(function () {});
 
-/* On Instagram: each profile embed loads only when its panel nears the screen */
+/* On Instagram: a profile starts loading well before its panel is reached (Instagram needs
+   several seconds for its pictures). On phones, panels off to the side wait until swiped to */
 (function () {
   var fr = document.querySelectorAll('#on-instagram iframe[data-src]');
   function load(f) { if (!f.src) f.src = f.dataset.src; }
   if (!('IntersectionObserver' in window)) { fr.forEach(load); return; }
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { load(e.target); io.unobserve(e.target); } });
-  }, { rootMargin: '500px 0px' });
+  }, { rootMargin: '1600px 0px' });
   fr.forEach(function (f) { io.observe(f); });
 })();
 /* Campaign films: lazy-load, play while visible, one sound source at a time */
