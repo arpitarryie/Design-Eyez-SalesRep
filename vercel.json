@@ -1,5 +1,13 @@
 {
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "salesrep.designeyez.in" }],
+      "destination": "https://www.designeyez.in/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     { "source": "/shop", "destination": "https://design-eyez.onrender.com/shop" },
     { "source": "/shop/:path*", "destination": "https://design-eyez.onrender.com/shop/:path*" },
