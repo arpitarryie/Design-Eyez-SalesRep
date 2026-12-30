@@ -1698,6 +1698,41 @@
       .ig-card iframe, .ig-mykita iframe, .ig-vava iframe { height: 480px; }
     }
 
+    /* ─── PHONE & TABLET MENU · replaces the top links below 1001px ─── */
+    #menu-btn { display: none; }
+    #menu { display: none; }
+    @media (max-width: 1000px) {
+      #menu-btn {
+        display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 0 0 16px; margin: 0;
+        background: none; border: 0; cursor: pointer; color: #fff; transition: color .4s;
+        font: 400 10px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase;
+      }
+      #menu-btn i { position: relative; display: block; width: 22px; height: 9px; }
+      #menu-btn i::before, #menu-btn i::after {
+        content: ''; position: absolute; left: 0; right: 0; height: 1px; background: currentColor; transition: transform .3s;
+      }
+      #menu-btn i::before { top: 0; }
+      #menu-btn i::after { bottom: 0; }
+      nav.solid #menu-btn, .menu-open #menu-btn { color: var(--ink); }
+      .menu-open #menu-btn i::before { transform: translateY(4px) rotate(45deg); }
+      .menu-open #menu-btn i::after { transform: translateY(-4px) rotate(-45deg); }
+      .menu-open #nav { background: #fff; box-shadow: 0 1px 0 var(--rule); }
+      .menu-open #nav .wm-design, .menu-open #nav .wm-eyez { color: var(--ink); }
+      .menu-open #nav .nav-tagline { color: var(--mid); }
+      .menu-open, .menu-open body { overflow: hidden; }
+      .menu-open #menu {
+        display: block; position: fixed; inset: 0; z-index: 499; overflow-y: auto; overscroll-behavior: contain;
+        background: #fff; padding: 84px 28px calc(40px + env(safe-area-inset-bottom));
+      }
+      #menu ul { list-style: none; margin: 0; padding: 0; }
+      #menu a { display: block; color: var(--ink); }
+      #menu .menu-pages a { font-family: var(--serif); font-size: 30px; font-weight: 300; line-height: 1.2; padding: 13px 0; border-bottom: 1px solid var(--rule); }
+      #menu .menu-label { font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: #756853; margin: 34px 0 6px; }
+      #menu .menu-home { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+      #menu .menu-home a { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 15px 0; }
+      #menu a:active { color: var(--warm); }
+    }
+
     /* ─── FOOTER · Shop and Admin ─── */
     .foot-links { display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; margin-right: auto; }
     .foot-links a { font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: rgba(0,0,0,.45); }
@@ -1801,7 +1836,27 @@
     <li data-shop hidden><a href="/shop">Shop</a></li>
   </ul>
   <a href="#contact" class="nav-right">Contact</a>
+  <button type="button" id="menu-btn" aria-expanded="false" aria-controls="menu"><span>Menu</span><i aria-hidden="true"></i></button>
 </nav>
+
+<!-- Phone and tablet menu -->
+<div id="menu" role="navigation" aria-label="Menu">
+  <ul class="menu-pages">
+    <li><a href="luxury-india.html">Luxury in India</a></li>
+    <li><a href="journal.html">Journal</a></li>
+    <li data-shop hidden><a href="/shop">Shop</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <p class="menu-label">On this page</p>
+  <ul class="menu-home">
+    <li><a href="#mykita">Mykita</a></li>
+    <li><a href="#vava">Vava</a></li>
+    <li><a href="#glco">Garrett Leight</a></li>
+    <li><a href="#lindberg">Lindberg *</a></li>
+    <li><a href="#stores">Stores</a></li>
+    <li><a href="#philosophy">Philosophy</a></li>
+  </ul>
+</div>
 
 <!-- ══ HERO ══ -->
 <section id="hero">
@@ -3206,6 +3261,24 @@
 </script>
 
 <script>
+/* Phone and tablet menu */
+(function () {
+  var root = document.documentElement, btn = document.getElementById('menu-btn'), menu = document.getElementById('menu');
+  function set(open) {
+    root.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', open);
+    btn.firstElementChild.textContent = open ? 'Close' : 'Menu';
+  }
+  btn.addEventListener('click', function () { set(!root.classList.contains('menu-open')); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.querySelector('#nav .wordmark').addEventListener('click', function () { set(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && root.classList.contains('menu-open')) { set(false); btn.focus(); }
+  });
+  window.matchMedia('(min-width: 1001px)').addEventListener('change', function (m) { if (m.matches) set(false); });
+  window.addEventListener('pageshow', function () { set(false); });
+})();
+
 /* The Shop links stay hidden until the admin publishes the shop */
 fetch('/api/shop-status')
   .then(function (r) { return r.ok ? r.json() : {}; })
